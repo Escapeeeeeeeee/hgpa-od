@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f9f8f4">
-<meta name="description" content="HGPA-OD 将观点动力学、异质图神经网络与路径注意力用于跨平台电影口碑预测。毕业设计已完成，论文尚未发表，目前仅公开交互可视化。">
+<meta name="description" content="HGPA-OD · Heterogeneous Graph with Path-attention and Opinion Dynamics。跨平台电影口碑预测研究，含论文摘要、架构图和交互可视化。">
 <title>考虑跨平台异质群体交互的电影口碑预测模型 · HGPA-OD</title>
 <link rel="icon" href="assets/icon.svg">
 <style>*{box-sizing:border-box}
@@ -77,6 +77,8 @@ footer{background:#191c20;color:#faf9f5;padding:42px 0;font-size:14px}footer .wr
 footer .brand{color:inherit;font-size:20px}footer span{color:#bec3c6}footer a{display:flex;align-items:center;gap:8px}
 dialog{position:fixed;background:var(--paper);color:var(--text);border:0;border-radius:18px;padding:32px 36px;width:min(660px,93%);max-height:85dvh;box-shadow:0 14px 90px #0002}
 dialog::backdrop{background:#1517177d;backdrop-filter:blur(4px)}
+dialog .abstract p{margin:12px 0;line-height:1.85}dialog .arch-link{display:block;font-size:14px;color:var(--burn);text-align:center}
+dialog .arch-link img{width:100%;height:auto;display:block;background:white;padding:10px;margin:12px auto;cursor:zoom-in}
 dialog h4{margin:26px 0 8px}dialog h3{font-size:25px}dialog p{font-size:15px}dialog .row{flex-wrap:wrap;margin-top:24px}body:has(dialog[open]){overflow:hidden}
 .future-list{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}.future-list details{margin:0!important;align-self:start}.future-list summary{justify-content:flex-start;font-size:18px;padding:25px 0}.future-list summary svg{margin-left:auto}.future-list .mono{color:var(--accent);font-size:14px}.future-list .disclose{padding-left:32px}.future-list details:last-child{border-bottom:none}
 #future .credit{margin-top:42px;padding:32px 0 0;border-top:1px solid var(--line);font-size:15px}
@@ -500,7 +502,7 @@ h1{letter-spacing:-.035em;font-weight:780}
         <div class="eyebrow"><i></i> 本科毕业设计 <span>/</span> 已完成 · 未发表</div>
         <h1>如何用图模型<br>预测电影<em>口碑</em>？</h1>
         <p>HGPA-OD 把豆瓣影评、用户互动和微博讨论组织成异质图，结合观点动力学与路径注意力预测豆瓣电影评分。</p>
-        <div class="disclosure">研究已基于真实数据完成。因论文尚未发表，目前仅公开可视化，页面示例均为虚构。<button data-notes>研究与公开范围</button></div>
+        <div class="disclosure">毕业设计已基于真实数据完成，论文尚未发表。交互章节采用虚构算例。<button data-notes>查看论文摘要与架构图</button></div>
         <div class="actions"><a href="#cases" class="btn primary" id="begin">开始探索</a><a href="#lab" class="btn outline" id="overview">观点实验室</a><button id="tour-start" class="tour-link">3 分钟导览</button></div>
       </div>
       <figure id="cover" aria-label="可交互的电影口碑网络示意"></figure>
@@ -1544,16 +1546,24 @@ function setupEnd(){
  const modal=$('#notes');
  modal.innerHTML=`<div class="both"><h3 id="notes-title">研究说明</h3>${tool('close','关闭研究说明')}</div>
  <h4>考虑跨平台异质群体交互的电影口碑预测模型</h4>
- <p>这项本科毕业设计以豆瓣电影评分为预测目标。HGPA-OD 为每部电影独立建图，用观点动力学定义群体之间的传播条件，再通过异质消息传递和路径注意力，融合观众、影评人和微博舆论的信息。</p>
+ <p lang="en"><strong>HGPA-OD</strong> · Heterogeneous Graph with Path-attention and Opinion Dynamics</p>
+ <h4>论文摘要</h4>
+ <div class="abstract"><p><b>目的</b>　针对现有基于深度学习的电影口碑预测结果可解释性不足的问题，考虑跨平台异质群体交互作用，提出融合注意力与观点动力学的异质图预测模型。</p><p><b>方法</b>　首先，基于豆瓣和微博平台数据构建包含多类型主体及多种交互关系的电影口碑异质图。然后，根据常用观点动力学理论构建异质主体关联规则，使图拓扑具备可解释的传播语义。最后，引入异质消息传递与路径注意力机制，识别不同传播路径的相对贡献。</p><p><b>结果</b>　基于 100 部电影的跨平台数据实验结果表明，本模型相较最优基准模型的 MAE、RMSE 和 MAPE 分别降低 28.69%、24.66% 和 26.25%，R² 提高 2.58%。</p><p><b>局限</b>　本研究主要采用静态异质图刻画口碑传播结构，尚未充分建模口碑随时间变化的动态演化过程；同时，微博平台内部转发链、话题社群和意见领袖等结构未被详细刻画。</p><p><b>结论</b>　将观点动力学引入异质图建模，有助于刻画跨平台异质群体交互作用对电影口碑的影响，提升了电影口碑预测的精度与可解释性。</p></div>
+ <h4>图 2　HGPA-OD 模型架构图</h4>
+ <a class="arch-link" href="assets/architecture.png" target="_blank" rel="noopener"><img width="2130" height="4026" alt="节点投影、异质消息传递、路径注意力融合与评分回归">在新标签页查看原图 ↗</a>
  <h4>研究真实性声明</h4>
- <p>我确认该研究由本人在毕业设计中实际开展，已基于真实的豆瓣和微博数据完成模型训练、基线对比、消融实验及参数敏感性分析。</p>
+ <p>我独立完成了本项毕业设计。摘要中的指标来自真实豆瓣和微博数据上的五折交叉验证，交互演示中的影片、用户与数字均为虚构示例。</p>
  <h4>公开范围</h4>
- <p>因论文尚未发表，目前仅公开研究方法的可视化。论文全文、研究源码、数据集、模型权重和具体实验结果暂不公开。</p>
- <p>网页中的影片、用户、关系与演算数值均为虚构示例，不能用来复现或验证论文中的实验结果。</p>
+ <p>论文尚未发表，现公开中文摘要、模型架构图和交互可视化。论文全文、研究源码、数据集、模型权重和完整实验记录暂不公开。</p>
  <h4>研究路线</h4><div class="row"><button class="small primary" id="tour-from-notes">3 分钟导览</button>${[['cases','电影情境'],['pipeline','模型架构'],['results','评估实验'],['future','研究局限']].map(([id,title])=>`<a class="outline small" href="#${id}">${title} ${icon('arrow',15)}</a>`).join('')}</div>`;
- $$('[data-notes]').forEach(b=>b.onclick=()=>modal.showModal());
+ $$('[data-notes]').forEach(b=>b.onclick=()=>{
+   const figure=modal.querySelector('.arch-link img');
+   if(!figure.hasAttribute('src')) figure.src='assets/architecture.png';
+   modal.showModal();
+   modal.scrollTop=0;
+ });
  modal.onclick=e=>{
-   if(e.target.closest('a,button'))modal.close();
+   if(e.target.closest('a:not(.arch-link),button'))modal.close();
    if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
  };
 }
