@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f9f8f4">
 <meta name="description" content="HGPA-OD · Heterogeneous Graph with Path-attention and Opinion Dynamics。跨平台电影口碑预测研究，含论文摘要、架构图和交互可视化。">
-<title>考虑跨平台异质群体交互的电影口碑预测模型 · HGPA-OD</title>
+<title>从群体互动读懂电影口碑 · HGPA-OD</title>
 <link rel="icon" href="assets/icon.svg">
 <style>*{box-sizing:border-box}
 :root{--paper:#faf9f5;--bg:#faf9f5;--text:#1d1e1d;--ink:#1d1e1d;--sub:#575c5d;--muted:#707371;--line:#d8d9d4;--card:#fff;--accent:#eb512c;--burn:#c83a19;--teal:#118670;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:"Inter","Arial","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--bar:76px}
@@ -395,7 +395,7 @@ h1{letter-spacing:-.035em;font-weight:780}
 #path-caption{font-size:18px}
 .map-tools{margin-top:auto}
 #inspector .edge-items{scrollbar-width:thin}
-#result-panel,.explorer,.gnn-board,.lab-wrap,.attention-layout{scroll-margin-top:12px}
+.explorer,.gnn-board,.lab-wrap,.attention-layout{scroll-margin-top:12px}
 .chapter-head p{max-width:60em;text-wrap:pretty}
 @media(min-width:991px){
  .chapter{padding-top:clamp(66px,5.6vw,88px);padding-bottom:clamp(72px,6.4vw,105px)}
@@ -425,7 +425,6 @@ h1{letter-spacing:-.035em;font-weight:780}
  .touring .divider{margin:10px 0}
  .touring #paths-list{margin-block:10px}
  .touring .graph-bar,.touring .graph-bottom{padding-block:12px}
- .touring #result-panel{padding:23px}
 }
 @media(max-width:1060px){.tour-link{margin-left:0}.tour-copy{display:grid;gap:3px}.tour-copy span{font-size:12px}}
 @media(min-width:761px) and (max-width:990px){.tour-link{display:none}}
@@ -445,29 +444,6 @@ h1{letter-spacing:-.035em;font-weight:780}
 }
 @media(max-width:410px){.intro .actions{gap:8px}.intro .btn{padding:0 12px;font-size:14px}.tour-link{font-size:12px;gap:3px}}
 @media(max-width:359px){.tour-link{display:none}}
-
-#result-panel{padding:clamp(18px,3vw,38px)}
-.eval-head{padding-bottom:20px;border-bottom:1px solid var(--line)}
-.eval-grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(24px,5vw,80px);padding-top:24px}
-.eval-grid>div{min-width:0}
-.eval-row{display:grid;grid-template-columns:4em 1fr 3em;align-items:center;gap:10px;margin:13px 0;font-size:14px}
-.eval-row b{text-align:right}
-.eval-track{height:12px;background:var(--bg);border-radius:3px;overflow:hidden}
-.eval-track i{display:block;height:100%;background:var(--teal)}
-.eval-row[data-film-label="D"] .eval-track i{background:var(--accent)}
-.eval-input .slider{margin-top:24px}
-.eval-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--sub);font-size:14px}
-.eval-metrics strong{display:block;color:var(--text);font:700 clamp(34px,4vw,60px)/1.3 var(--mono);letter-spacing:-.05em}
-#eval-rmse{color:var(--burn)}
-#eval-note{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;font-size:15px;min-height:calc(5.4em + 17px)}
-@media(max-width:780px){
- .eval-grid{grid-template-columns:1fr;gap:18px;padding-top:18px}
- .eval-head{padding-bottom:14px}
- .eval-row{margin:9px 0}
- .eval-input .slider{margin-top:16px}
- .eval-metrics{font-size:13px}
- #eval-note{margin-top:10px;padding-top:10px}
-}
 
 .lab-brief{display:none}
 .stat:last-child small{font:500 15px/1 var(--sans);color:var(--sub)}
@@ -500,7 +476,7 @@ h1{letter-spacing:-.035em;font-weight:780}
     <div class="wrap hero">
       <div class="intro">
         <div class="eyebrow"><i></i> 本科毕业设计 <span>/</span> 已完成 · 未发表</div>
-        <h1>如何用图模型<br>预测电影<em>口碑</em>？</h1>
+        <h1>从群体互动<br>读懂电影<em>口碑</em></h1>
         <p>HGPA-OD 把豆瓣影评、用户互动和微博讨论组织成异质图，结合观点动力学与路径注意力预测豆瓣电影评分。</p>
         <div class="disclosure">毕业设计已基于真实数据完成，论文尚未发表。交互章节采用虚构算例。<button data-notes>查看论文摘要与架构图</button></div>
         <div class="actions"><a href="#cases" class="btn primary" id="begin">开始探索</a><a href="#lab" class="btn outline" id="overview">观点实验室</a><button id="tour-start" class="tour-link">3 分钟导览</button></div>
@@ -515,8 +491,7 @@ h1{letter-spacing:-.035em;font-weight:780}
   <section id="gnn" class="chapter soft"><div class="wrap"></div></section>
   <section id="paths" class="chapter dark"><div class="wrap"></div></section>
   <section id="pipeline" class="chapter"><div class="wrap"></div></section>
-  <section id="results" class="chapter soft"><div class="wrap"></div></section>
-  <section id="future" class="chapter"><div class="wrap"></div></section>
+  <section id="future" class="chapter soft"><div class="wrap"></div></section>
 </main>
 <footer><div class="wrap"></div></footer>
 <dialog id="notes" aria-labelledby="notes-title"></dialog>
@@ -1393,7 +1368,7 @@ const flowSteps=[
  ['传递','11 类 × 2 层','更新后的节点向量','用每类关系专属的 GraphSAGE 分别聚合入邻居。更新两次，保留电影节点的 128 维表示。','gnn'],
  ['读出','8 → 1','128 维路径融合向量','按语义路径池化、分别投影，再用 Softmax 权重对 8 个 128 维向量加权求和。','paths'],
  ['拼接','128 + 128','256 维联合向量','将电影节点表示与路径融合向量按特征维拼接，交给回归网络。','paths'],
- ['回归','256 → 128 → 64 → 1','一个连续的预测分数','三层前馈网络逐步压缩维度，输出标量。训练用 Smooth L1 损失衡量预测与目标的偏差。','results']
+ ['回归','256 → 128 → 64 → 1','一个连续的预测分数','三层前馈网络逐步压缩维度，输出标量。训练用 Smooth L1 损失衡量预测与目标的偏差。','future']
 ];
 function setupPipeline(){
  const root=$('#pipeline .wrap');
@@ -1410,66 +1385,6 @@ function setupPipeline(){
  player.at(0);$$('[data-stage]').forEach(b=>b.onclick=()=>player.at(+b.dataset.stage));
 }
 
-function setupResults(){
- const host=$('#results .wrap');
- const names=['A','B','C','D'];
- host.innerHTML=heading('07','EVALUATION','平均误差相同，预测表现就一样吗？',
-   '用四部虚构影片做个实验。把 4 分绝对误差分给它们，看看误差集中在一部影片上时，两个指标会怎样变化。')+
- `<div class="panel" id="result-panel">
-   <div class="both eval-head">
-     ${segment(['均匀分配','集中到 D'],'experiment')}
-     ${tag('虚构数据 · 教学演算','demo')}
-   </div>
-   <div class="eval-grid">
-     <div class="eval-input">
-       <div class="both"><b>逐片绝对误差</b><span class="fine">刻度 0 至 4 分</span></div>
-       ${names.map(name=>`<div class="eval-row" data-film-label="${name}">
-         <span>影片 ${name}</span><span class="eval-track" aria-hidden="true"><i></i></span>
-         <b class="mono"></b>
-       </div>`).join('')}
-       ${slider('error-d','影片 D 的绝对误差（分）',1,4,.3,1)}
-       <p class="fine">其余误差由 A、B、C 三部影片平分。</p>
-     </div>
-     <div class="eval-readout" aria-live="polite" aria-atomic="true">
-       <div class="eval-metrics">
-         <div>平均绝对误差<br><span class="mono">MAE</span><strong id="eval-mae"></strong></div>
-         <div>均方根误差<br><span class="mono">RMSE</span><strong id="eval-rmse"></strong></div>
-       </div>
-       <p id="eval-note"></p>
-     </div>
-   </div>
- </div>
- ${details('两个指标是怎么算的？',
-   '每部影片的绝对误差等于预测评分与参考评分之差的绝对值。MAE 直接对这些误差取平均。RMSE 先平方，再取平均，最后开平方。'+
-   '<div class="math" id="eval-math"></div>'+
-   '两个指标的单位都是评分的分值。比较同一批影片时，如果尤其在意个别影片的大偏差，可以重点查看 RMSE，并结合逐片误差判断。')}`;
-
- const input=$('#error-d',host),rows=$$('.eval-row',host);
- function render(){
-   fillSlider(input);
-   const d=input.valueAsNumber;
-   // 四部影片的总绝对误差固定为 4，便于单独观察分布的影响。
-   const errors=[...Array(3).fill((4-d)/3),d];
-   const mae=avg(errors),rmse=Math.sqrt(avg(errors.map(e=>e*e)));
-   rows.forEach((row,i)=>{
-     $('i',row).style.width=100*errors[i]/4+'%';
-     $('b',row).textContent=fixed(errors[i],1);
-   });
-   selectGroup(host,'experiment',d===1?0:d===4?1:-1);
-   $('#eval-mae',host).textContent=fixed(mae);
-   $('#eval-rmse',host).textContent=fixed(rmse);
-   $('#eval-note',host).textContent=d===1
-     ?'每部影片都差 1 分，两个指标恰好相等。试着向右拖动滑块。'
-     :'总绝对误差仍是 4 分，MAE 保持不变。RMSE 先将误差平方，因此对影片 D 的大偏差更敏感。';
-   const terms=errors.map(e=>fixed(e,1));
-   $('#eval-math',host).innerHTML=`MAE = (${terms.join(' + ')}) / 4 = ${fixed(mae)}<br>
-     RMSE = √[(${terms.map(e=>e+'²').join(' + ')}) / 4] ≈ ${fixed(rmse)}`;
- }
- bindGroup(host,'experiment',index=>{input.value=index===0?1:4;render()});
- input.oninput=render;
- render();
-}
-
 function setupTour(){
  const bar=$('#tour'),start=$('#tour-start'),fromNotes=$('#tour-from-notes');
  start.insertAdjacentHTML('afterbegin',icon('play',14));
@@ -1480,7 +1395,6 @@ function setupTour(){
   ['.gnn-board','两层消息传递','比较电影节点的直接入边和第二层的两跳来源。','[data-step="2"]'],
   ['.attention-layout','八条路径的相对权重','切换 P2 与 P7，再调高温度观察示意分布。','#reset-soft'],
   ['.pipeline-steps','电影向量与路径向量','两路 128 维表示拼接后，通过三层前馈网络输出评分。','[data-stage="4"]'],
-  ['#result-panel','误差分布与评估','将误差集中到 D，比较 MAE 与 RMSE 的变化。','[data-group=experiment] [data-index="0"]'],
   ['.future-list','预测与解释的边界','讨论样本规模、跨平台假设与验证方法。','']
  ];
  let step=-1,originY=0;
@@ -1498,11 +1412,11 @@ function setupTour(){
    if(n===3){$('#receiver').value='M';$('#receiver').dispatchEvent(new Event('change'))}
    if(selector)$(selector).click();
 
-   if(n===7)$('#future details').open=true;
+   if(target==='.future-list')$('#future details').open=true;
    forward.focus({preventScroll:true});
    requestAnimationFrame(()=>{
      const el=$(target),r=el.getBoundingClientRect(),gap=bar.offsetHeight;
-     const center=[5,6,7].includes(n)?(n===6?92:80):Math.min(28,Math.max(10,(innerHeight-gap-r.height)/2));
+     const center=['.pipeline-steps','.future-list'].includes(target)?80:Math.min(28,Math.max(10,(innerHeight-gap-r.height)/2));
      window.scrollTo({top:scrollY+r.top-gap-center,behavior:reduced.matches?'instant':'smooth'});
    });
  }
@@ -1538,7 +1452,7 @@ function setupEnd(){
  ['删掉一类边后，模型需要重新调参吗？','固定其他设置可以观察局部变化，却未必体现每种消融结构的最佳水平。','对各组分配相同调参预算，同时报告固定参数和独立调参的跨折误差与方差。'],
  ['注意力集中能解释真实影响吗？','Softmax 会放大分数差异，路径间也有重复的池化输入。表征不足和信息冗余都可能造成集中。','补充路径表示相似度、遮蔽实验和跨随机种子的注意力稳定性检验，区分预测依赖与社会因果。']
  ];
- $('#future .wrap').innerHTML=heading('08','LIMITS & NEXT STEPS','这张图还解释不了什么？','预测准确性可以用误差衡量。要解释现实中的口碑传播，还需要更细的观测和更严格的对照。')+
+ $('#future .wrap').innerHTML=heading('07','LIMITS & NEXT STEPS','这张图还解释不了什么？','预测准确性可以用误差衡量。要解释现实中的口碑传播，还需要更细的观测和更严格的对照。')+
  `<div class="future-list">${topics.map(([q,s,t],i)=>details(`<span class="mono">${pad(i+1)}</span><span>${q}</span>`,s+'<br><b>后续研究</b>　'+t)).join('')}</div>
  <div class="credit both"><div><h4>HGPA-OD · 跨平台电影口碑预测</h4><p>本科毕业设计 · 已完成 · 未发表</p></div>
  <button class="outline small" data-notes>${icon('file')} 研究说明</button></div>`;
@@ -1555,7 +1469,7 @@ function setupEnd(){
  <p>我独立完成了本项毕业设计。摘要中的指标来自真实豆瓣和微博数据上的五折交叉验证，交互演示中的影片、用户与数字均为虚构示例。</p>
  <h4>公开范围</h4>
  <p>论文尚未发表，现公开中文摘要、模型架构图和交互可视化。论文全文、研究源码、数据集、模型权重和完整实验记录暂不公开。</p>
- <h4>研究路线</h4><div class="row"><button class="small primary" id="tour-from-notes">3 分钟导览</button>${[['cases','电影情境'],['pipeline','模型架构'],['results','评估实验'],['future','研究局限']].map(([id,title])=>`<a class="outline small" href="#${id}">${title} ${icon('arrow',15)}</a>`).join('')}</div>`;
+ <h4>研究路线</h4><div class="row"><button class="small primary" id="tour-from-notes">3 分钟导览</button>${[['cases','电影情境'],['pipeline','模型架构'],['future','研究局限']].map(([id,title])=>`<a class="outline small" href="#${id}">${title} ${icon('arrow',15)}</a>`).join('')}</div>`;
  $$('[data-notes]').forEach(b=>b.onclick=()=>{
    const figure=modal.querySelector('.arch-link img');
    if(!figure.hasAttribute('src')) figure.src='assets/architecture.png';
@@ -1568,9 +1482,9 @@ function setupEnd(){
  };
 }
 function navigation(){
- const links=[['home','研究概览'],['graph','异构图'],['lab','观点动力学'],['gnn','消息传递'],['paths','路径注意力'],['results','评估实验']];
+ const links=[['home','研究概览'],['cases','电影情境',true],['graph','异构图'],['lab','观点动力学'],['gnn','消息传递'],['paths','路径注意力'],['pipeline','模型架构',true],['future','研究局限']];
  const nav=$('#links'),menu=$('#menu');
- nav.innerHTML=links.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')+[['cases','电影情境'],['pipeline','模型架构'],['future','模型反思']].map(([id,label])=>`<a class="only-small" href="#${id}">${label}</a>`).join('');
+ nav.innerHTML=links.map(([id,label,small])=>`<a${small?' class="only-small"':''} href="#${id}">${label}</a>`).join('');
  $('.notes').insertAdjacentHTML('afterbegin',icon('file',17));
  $('#begin').insertAdjacentHTML('beforeend',icon('arrow',20));
  $('#overview').insertAdjacentHTML('afterbegin',icon('layers',20));
@@ -1586,7 +1500,7 @@ function navigation(){
  let previous;
  function update(){
   const where=sections.filter(s=>s.getBoundingClientRect().top<Math.min(innerHeight*.35,270)).at(-1)?.id||'home';
-  const current=innerWidth>990?({cases:'home',pipeline:'paths',future:'results'}[where]||where):where;
+  const current=innerWidth>990?({cases:'home',pipeline:'paths'}[where]||where):where;
   if(previous!==current){
    anchors.forEach(a=>{const yes=a.hash==='#'+current;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
    previous=current;
@@ -1602,7 +1516,6 @@ setupLab(applyRules);
 setupMessage();
 setupAttention();
 setupPipeline();
-setupResults();
 setupEnd();
 navigation();
 setupTour();
