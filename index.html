@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f9f8f4">
-<meta name="description" content="HGPA-OD 是一项已完成、未发表的本科毕业设计。通过虚构情境和教学图，探索电影评分预测中的建图规则、消息传递和路径注意力。">
-<title>跨平台电影口碑预测 · HGPA-OD 交互实验室</title>
+<meta name="description" content="HGPA-OD 将观点动力学、异质图神经网络与路径注意力用于跨平台电影口碑预测。毕业设计已完成，论文尚未发表，目前仅公开交互可视化。">
+<title>考虑跨平台异质群体交互的电影口碑预测模型 · HGPA-OD</title>
 <link rel="icon" href="assets/icon.svg">
 <style>*{box-sizing:border-box}
 :root{--paper:#faf9f5;--bg:#faf9f5;--text:#1d1e1d;--ink:#1d1e1d;--sub:#575c5d;--muted:#707371;--line:#d8d9d4;--card:#fff;--accent:#eb512c;--burn:#c83a19;--teal:#118670;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:"Inter","Arial","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--bar:76px}
@@ -85,6 +85,8 @@ dialog h4{margin:26px 0 8px}dialog h3{font-size:25px}dialog p{font-size:15px}dia
 #home:before{content:"";position:absolute;inset:0 0 140px 35%;pointer-events:none;background:radial-gradient(#8e948b55 .85px, transparent 1px) 0 0/19px 19px;mask-image:radial-gradient(ellipse at 58% 48%,#0009 0%,#0005 58%,transparent 78%)}
 .hero{position:relative;display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(18px,2vw,38px) 0 clamp(22px,2.9vw,52px)}
 .intro{position:relative;z-index:2;padding:30px 0}
+.intro .disclosure{max-width:32em;border-left:2px solid var(--burn);padding-left:13px;font-size:14px;line-height:1.8;color:#505553;margin:-5px 0 26px}
+.intro .disclosure button{display:inline;color:var(--burn);text-decoration:underline;text-underline-offset:3px;font:inherit;padding:0;background:none;border:0}
 .intro .eyebrow{margin-bottom:29px;color:var(--burn);font-family:var(--sans);font-size:14px;letter-spacing:.115em;font-weight:650}
 .intro .eyebrow span{color:#e0977e;margin:0 1px}
 h1{font-size:clamp(51px,4.86vw,77px);letter-spacing:-.055em;line-height:1.23;font-weight:800;white-space:nowrap;color:#171918;margin-left:-.035em}
@@ -497,7 +499,8 @@ h1{letter-spacing:-.035em;font-weight:780}
       <div class="intro">
         <div class="eyebrow"><i></i> 本科毕业设计 <span>/</span> 已完成 · 未发表</div>
         <h1>如何用图模型<br>预测电影<em>口碑</em>？</h1>
-        <p>从豆瓣影评到微博讨论，哪些信息能用于预测电影评分？用一张教学图，看看模型如何建立连接、传递消息和分配权重。</p>
+        <p>HGPA-OD 把豆瓣影评、用户互动和微博讨论组织成异质图，结合观点动力学与路径注意力预测豆瓣电影评分。</p>
+        <div class="disclosure">研究已基于真实数据完成。因论文尚未发表，目前仅公开可视化，页面示例均为虚构。<button data-notes>研究与公开范围</button></div>
         <div class="actions"><a href="#cases" class="btn primary" id="begin">开始探索</a><a href="#lab" class="btn outline" id="overview">观点实验室</a><button id="tour-start" class="tour-link">3 分钟导览</button></div>
       </div>
       <figure id="cover" aria-label="可交互的电影口碑网络示意"></figure>
@@ -1540,13 +1543,13 @@ function setupEnd(){
  $('footer .wrap').innerHTML=`<a class="brand" href="#home"><img src="assets/icon.svg" width="32" height="32" alt="">HGPA-OD</a><span>电影口碑预测 · 交互式研究展示</span><a href="#home">回到开头 ${icon('up')}</a>`;
  const modal=$('#notes');
  modal.innerHTML=`<div class="both"><h3 id="notes-title">研究说明</h3>${tool('close','关闭研究说明')}</div>
- <h4>跨平台电影口碑预测 · 本科毕业设计</h4>
- <p>本研究已完成，尚未正式发表。要解决的问题是，如何把不同群体的评论、评分与互动组织起来，用于估计电影评分。</p>
- <h4>这里可以验证什么？</h4>
- <p>教学图中的用户、互动和影片情境均为虚构。你可以改变建图条件、跟踪消息或调节路径权重。误差实验使用四个虚构样本，帮助理解评价指标。</p>
- <h4>如何理解演示结果？</h4>
- <p>相似度与 Softmax 在浏览器中计算。图中的箭头表示模型允许传递消息，注意力表示模型组合路径时分配的权重。两者都不能证明现实中谁影响了谁。</p>
- <p>页面没有加载真实评论、论文实验结果或训练权重，也无法预测一部真实电影的评分。</p>
+ <h4>考虑跨平台异质群体交互的电影口碑预测模型</h4>
+ <p>这项本科毕业设计以豆瓣电影评分为预测目标。HGPA-OD 为每部电影独立建图，用观点动力学定义群体之间的传播条件，再通过异质消息传递和路径注意力，融合观众、影评人和微博舆论的信息。</p>
+ <h4>研究真实性声明</h4>
+ <p>我确认该研究由本人在毕业设计中实际开展，已基于真实的豆瓣和微博数据完成模型训练、基线对比、消融实验及参数敏感性分析。</p>
+ <h4>公开范围</h4>
+ <p>因论文尚未发表，目前仅公开研究方法的可视化。论文全文、研究源码、数据集、模型权重和具体实验结果暂不公开。</p>
+ <p>网页中的影片、用户、关系与演算数值均为虚构示例，不能用来复现或验证论文中的实验结果。</p>
  <h4>研究路线</h4><div class="row"><button class="small primary" id="tour-from-notes">3 分钟导览</button>${[['cases','电影情境'],['pipeline','模型架构'],['results','评估实验'],['future','研究局限']].map(([id,title])=>`<a class="outline small" href="#${id}">${title} ${icon('arrow',15)}</a>`).join('')}</div>`;
  $$('[data-notes]').forEach(b=>b.onclick=()=>modal.showModal());
  modal.onclick=e=>{
