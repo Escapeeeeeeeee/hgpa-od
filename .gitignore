@@ -1,0 +1,11 @@
+# Only static files approved for this showcase belong in this repository.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/assets/
+/assets/*
+!/assets/icon.svg
+!/assets/films.webp
+!/assets/reel.webp

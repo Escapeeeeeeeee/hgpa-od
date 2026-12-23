@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f8f4">
+<meta name="description" content="HGPA-OD 是一项已完成、未发表的本科毕业设计。通过虚构情境和教学图，探索电影评分预测中的建图规则、消息传递和路径注意力。">
+<title>跨平台电影口碑预测 · HGPA-OD 交互实验室</title>
+<link rel="icon" href="assets/icon.svg">
+<style>*{box-sizing:border-box}
+:root{--paper:#faf9f5;--bg:#faf9f5;--text:#1d1e1d;--ink:#1d1e1d;--sub:#575c5d;--muted:#707371;--line:#d8d9d4;--card:#fff;--accent:#eb512c;--burn:#c83a19;--teal:#118670;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:"Inter","Arial","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--bar:76px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;font:16px/1.72 var(--sans);color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:#fdd4bb;color:#171b20}
+a,button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a,summary,select,input[type=range]{cursor:pointer}
+button{border:0;background:transparent;padding:0;line-height:1.4}a{text-decoration:none}
+a,button,summary,select{transition:color .2s,background-color .2s,border-color .2s,transform .2s,box-shadow .2s}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #fc885d;outline-offset:3px}
+button:disabled{opacity:.32;cursor:default}button:not(:disabled):active,.btn:active{transform:translateY(1px)}
+h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3,h4,b,strong{font-weight:700}h1,h2,h3,h4{line-height:1.28}h2{font-size:clamp(34px,3.35vw,53px);letter-spacing:-.045em}h3{font-size:clamp(22px,2.1vw,32px);letter-spacing:-.035em}h4{font-size:19px}
+p{color:var(--sub);line-height:1.8}em{font-style:normal;color:var(--accent)}code,.mono,.counter{font-family:var(--mono)}
+.ico{flex:none;vertical-align:middle;display:inline-block}svg{overflow:visible}
+.wrap{width:min(86%,1360px);margin:auto}
+.dark{--bg:#181b1f;--card:#202429;--text:#f7f6ef;--sub:#c2c7cb;--muted:#a8aeb7;--line:#393e44;--burn:#ff805b;--teal:#52cbb5;--accent:#ff724b;background:var(--bg);color:var(--text);color-scheme:dark}
+.soft{--bg:#f0f0eb;background:var(--bg)}
+.fine{font-size:13px;color:var(--muted);line-height:1.7}
+.quiet{color:var(--muted)}
+.row,.both,.controls,.actions{display:flex;align-items:center;gap:12px}
+.both{justify-content:space-between;flex-wrap:wrap}
+.go{color:var(--burn);display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px}.go:hover{gap:15px}
+.eyebrow{display:flex;align-items:center;font:600 13px/1.5 var(--mono);letter-spacing:.105em;color:var(--burn);gap:13px;margin-bottom:20px}
+.eyebrow i{display:block;width:32px;height:2px;background:var(--accent)}.eyebrow b{font-size:16px}
+.chapter{padding:clamp(76px,7.5vw,124px) 0}
+.chapter-head{margin-bottom:42px}
+.chapter-head p{margin-top:16px;max-width:770px;font-size:17px;text-wrap:pretty}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pane{padding:clamp(22px,2.4vw,36px);min-width:0}
+.btn,.outline,.square,.small,.segment button,select,.tag{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:8px;white-space:nowrap}
+.outline,.square,select{border:1px solid var(--line);background:transparent}
+.outline:hover,.square:hover:not(:disabled),select:hover{border-color:var(--sub);background:color-mix(in srgb,var(--text) 4%,transparent)}
+.btn,.small{font-weight:600}
+.btn{height:55px;padding:0 25px;gap:13px;font-size:17px;border-radius:9px}
+.primary{background:#e94926;color:#fff}
+.primary:hover{background:#d53c19;box-shadow:0 4px 10px #c040151f}
+.square{width:38px;height:38px;flex-shrink:0}.square[aria-pressed=true],.square[data-tool=play]{background:var(--text);color:var(--bg)}
+.small,select{font-size:14px;padding:9px 15px}
+select{max-width:100%;background-color:var(--card)}
+.controls{gap:7px;flex-wrap:wrap}.controls select{padding:7px 10px;height:38px}.counter{letter-spacing:.035em;color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+.tag{padding:4px 9px;border-radius:5px;font-size:12px;font-weight:500;line-height:1.55;background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--sub)}
+.tag.demo{background:#f277421b;color:var(--burn)}.tag.real{background:#1a9b7917;color:var(--teal)}
+.dot{display:inline-block;width:.68em;height:.68em;margin-right:.55em;background:var(--ink);border-radius:50%;vertical-align:.03em;flex:none}
+.kE{transform:rotate(45deg);border-radius:2px}.kW{border-radius:2px}.kC{clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}.kM{border-radius:0;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.segment{display:inline-flex;align-items:stretch;gap:4px;max-width:100%;padding:4px;border-radius:9px;background:color-mix(in srgb,var(--text) 5%,transparent);flex-wrap:wrap}
+.segment button{font-size:14px;color:var(--sub);border-radius:6px;padding:9px 16px;line-height:1.5;font-weight:500}
+.segment button:hover{color:var(--text);background:color-mix(in srgb,var(--card) 42%,transparent)}
+.segment button[aria-pressed=true]{color:var(--text);background:var(--card);box-shadow:0 1px 4px #20263115;font-weight:650}
+.dark .segment button[aria-pressed=true]{background:#424851}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;padding:20px 0;font-weight:600;font-size:16px}
+summary::-webkit-details-marker{display:none}summary:hover{color:var(--burn)}details[open] summary .ico{transform:rotate(180deg)}
+.disclose{padding:0 0 24px;color:var(--sub);max-width:960px;font-size:15px;line-height:1.95;overflow-wrap:anywhere}
+.math{margin:12px 0;font:italic 18px/1.8 "Cambria Math",Georgia,var(--sans);color:var(--text);padding:12px 18px;border-left:2px solid var(--accent);background:color-mix(in srgb,var(--text) 4%,transparent);overflow-wrap:anywhere}
+.chapter details:first-of-type{margin-top:30px}
+.skip{position:fixed;left:10px;top:-100px;background:white;z-index:20;padding:10px}.skip:focus{top:10px}
+[hidden]{display:none!important}
+#topbar{position:sticky;top:0;z-index:10;height:var(--bar);background:#faf9f5f7;backdrop-filter:blur(12px);border-bottom:1px solid #dfdfd8}
+#progress{height:2px;position:absolute;left:0;bottom:-1px;background:var(--accent);width:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:100%}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:-.045em;font:800 23px/1 Arial,sans-serif;white-space:nowrap;color:#161819}
+#links{height:100%;display:flex;align-items:stretch;gap:clamp(18px,2.25vw,40px)}
+#links a{display:flex;align-items:center;position:relative;font-size:15px;font-weight:500;white-space:nowrap;color:#4b4e4e}
+#links a.active,#links a:hover{color:var(--burn)}
+#links a.active:after{content:"";position:absolute;bottom:0;left:10%;right:10%;height:2px;background:var(--accent)}
+.notes{padding:9px 15px;font-size:14px;font-weight:550;border-color:#cacec9}
+#menu{display:none}
+footer{background:#191c20;color:#faf9f5;padding:42px 0;font-size:14px}footer .wrap{display:flex;gap:22px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer .brand{color:inherit;font-size:20px}footer span{color:#bec3c6}footer a{display:flex;align-items:center;gap:8px}
+dialog{position:fixed;background:var(--paper);color:var(--text);border:0;border-radius:18px;padding:32px 36px;width:min(660px,93%);max-height:85dvh;box-shadow:0 14px 90px #0002}
+dialog::backdrop{background:#1517177d;backdrop-filter:blur(4px)}
+dialog h4{margin:26px 0 8px}dialog h3{font-size:25px}dialog p{font-size:15px}dialog .row{flex-wrap:wrap;margin-top:24px}body:has(dialog[open]){overflow:hidden}
+.future-list{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}.future-list details{margin:0!important;align-self:start}.future-list summary{justify-content:flex-start;font-size:18px;padding:25px 0}.future-list summary svg{margin-left:auto}.future-list .mono{color:var(--accent);font-size:14px}.future-list .disclose{padding-left:32px}.future-list details:last-child{border-bottom:none}
+#future .credit{margin-top:42px;padding:32px 0 0;border-top:1px solid var(--line);font-size:15px}
+
+#home{position:relative;overflow:hidden;background:var(--paper)}
+#home:before{content:"";position:absolute;inset:0 0 140px 35%;pointer-events:none;background:radial-gradient(#8e948b55 .85px, transparent 1px) 0 0/19px 19px;mask-image:radial-gradient(ellipse at 58% 48%,#0009 0%,#0005 58%,transparent 78%)}
+.hero{position:relative;display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(18px,2vw,38px) 0 clamp(22px,2.9vw,52px)}
+.intro{position:relative;z-index:2;padding:30px 0}
+.intro .eyebrow{margin-bottom:29px;color:var(--burn);font-family:var(--sans);font-size:14px;letter-spacing:.115em;font-weight:650}
+.intro .eyebrow span{color:#e0977e;margin:0 1px}
+h1{font-size:clamp(51px,4.86vw,77px);letter-spacing:-.055em;line-height:1.23;font-weight:800;white-space:nowrap;color:#171918;margin-left:-.035em}
+h1 em{font-weight:inherit;position:relative;margin:0 .02em;color:#ea4d28}
+.intro p{font-size:clamp(17px,1.27vw,20px);line-height:1.9;max-width:25em;color:#505553;margin:26px 0 36px;text-wrap:pretty;letter-spacing:.01em}
+.intro .actions{gap:15px}.intro .outline{border-color:#c5c8c3;background:#ffffff50}.intro .outline:hover{border-color:#81847e}
+#cover{position:relative;width:103%;margin-left:-3%;user-select:none}
+.constellation{position:relative;width:100%;aspect-ratio:760/600;container-type:inline-size}
+.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.anchor{position:absolute;translate:-50% -50%;cursor:grab;display:flex;align-items:center;justify-content:center;touch-action:none;border-radius:50%;transition:opacity .24s;z-index:2}
+.anchor:active{cursor:grabbing}.anchor.dim{opacity:.63}
+.orb{display:grid;place-items:center;color:#fff;background:var(--ink);height:8.6cqw;width:8.6cqw;border-radius:50%;box-shadow:0 0 0 4px var(--paper),0 0 0 5px color-mix(in srgb,var(--ink) 30%,transparent),0 3px 12px #0001;transition:transform .28s}
+.orb:before{content:"";position:absolute;inset:-1.47cqw;border:1px dashed color-mix(in srgb,var(--ink) 42%,transparent);border-radius:50%}
+.orb svg{width:4.6cqw;height:4.6cqw;stroke-width:1.75}
+.orb-name{position:absolute;top:calc(100% + 1.25cqw);left:50%;translate:-50% 0;white-space:nowrap;font-size:clamp(13px,2.15cqw,18px);line-height:1.45;color:#232321;font-weight:650;padding:3px 9px;border-radius:6px;background:#faf9f5ed}
+.a4{z-index:1;width:40%;margin-left:3.2%;height:43%;border-radius:31%}
+.a4 img{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(1px 12px 8px #32231220);transition:transform .24s}
+.anchor:hover .orb,.anchor:focus-visible .orb,.anchor[aria-pressed=true] .orb,.a4:hover img{transform:scale(1.09)}
+#cover figcaption{position:absolute;right:2.8%;bottom:-1%;display:flex;align-items:center;gap:6px;color:#6c706e;font-size:13px}
+figcaption>span{margin-right:6px;display:inline-flex;gap:7px;align-items:center}
+figcaption .square{height:31px;width:31px;border-radius:50%;background:var(--paper)}
+#hub-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:#fffefa;box-shadow:0 10px 42px #41322022;border:1px solid var(--line);border-radius:13px;width:min(265px,90%);padding:21px}
+#hub-card p{font-size:14px;margin:10px 0}#hub-card a{color:var(--burn);font-size:14px}#hub-card .square{position:absolute;top:12px;right:12px;height:30px;width:30px}
+.stats{display:grid;grid-template-columns:1fr 1.06fr 1.06fr 1.02fr;gap:0;border-top:1px solid #cccfc9;border-bottom:1px solid #d9dbd4;padding:36px 0}
+.stat{display:flex;align-items:center;justify-content:center;gap:clamp(15px,1.5vw,25px);position:relative}
+.stat+.stat{border-left:1px solid #d9dbd5}
+.stat b{display:flex;align-items:baseline;gap:8px;font:600 clamp(32px,2.7vw,44px)/1.15 Arial,sans-serif;letter-spacing:-.045em}
+.stat small{font:500 15px/1 var(--sans);letter-spacing:0;color:var(--sub)}
+.stat b+span{font-size:15px;color:var(--sub);display:block;margin-top:7px;line-height:1.5}
+.stat-icon{color:#e5512c}.stat-icon .ico{height:32px;width:32px;stroke-width:1.65}
+.stat:last-child b,.stat:last-child small,.stat:hover b{color:#e54b25}.stat:last-child small{font-size:26px;font-weight:600}
+.case-layout{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:5%}
+.posters{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.poster{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:space-between;aspect-ratio:.66;border-radius:10px;color:white;background:#171612;padding:clamp(15px,1.6vw,30px)}
+.poster:before,.poster:after{position:absolute;inset:0;content:"";z-index:-1}
+.poster:before{background:url(assets/films.webp) no-repeat 0 0/200% 100%;transition:transform .55s}
+.poster-1:before{background-position:100% 0}
+.poster:after{background:linear-gradient(#02060855,transparent 26%,transparent 48%,#070707ec)}
+.poster:hover:before{transform:scale(1.05)}.poster[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--accent)}
+.poster[aria-pressed=true] .film-no:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff6f42;margin-right:8px}
+.film-no{font:600 12px/1.3 var(--mono);letter-spacing:.11em}.poster b{display:block;font-size:clamp(22px,2vw,32px);margin-bottom:5px}.poster small{color:#ddd;font-size:14px}
+.case-reader h3{margin:0 0 21px -.45em}.voice{display:grid;grid-template-columns:110px auto;gap:6px;font-size:15px;margin:9px 0}.voice span{color:var(--sub)}.voice b{font-weight:600}
+.scores{display:flex;align-items:center;gap:12%;padding:20px 0;margin:20px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.scores span{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}.scores b{font:600 28px/1.1 Arial;letter-spacing:-.04em}.scores div:nth-child(2) b{color:var(--burn)}
+.case-reader p{font-size:15px;margin-bottom:15px}
+#cases .fine{margin-top:20px}
+
+#links .only-small{display:none}
+.map-caption{margin-top:18px}
+.graph-bar,.graph-bottom,.lab-top,.lab-end{padding:20px 24px}
+.graph-bar,.lab-top{border-bottom:1px solid var(--line)}
+.graph-bottom,.lab-end{border-top:1px solid var(--line);color:var(--sub);font-size:14px}
+.graph-bottom .row{flex:1}
+.graph-bar .segment{padding:0;background:none}
+.graph-bar .segment button{padding:9px 12px}
+.graph-layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(300px,1fr)}
+.map-zone{background:#1e2226;min-width:0;display:flex;flex-direction:column}
+.filters,.map-tools{padding:20px 24px;gap:10px}
+.filters select{font-size:13px;padding:8px;max-width:192px}
+.node-filters,.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.node-filters button{padding:7px 0}
+.node-filters button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.map-tools{color:var(--sub);font-size:13px}
+#local[aria-pressed=true]{background:#444b54;color:white}
+.map-stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(#fff1 1px,transparent 1px) 0 0/19px 19px;overflow:hidden}
+#map-tip{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);color:white;background:#080b0edb;padding:5px 10px;border-radius:5px;font-size:13px;pointer-events:none;white-space:nowrap}
+#map{display:block;touch-action:none;cursor:grab;overflow:hidden;width:100%;height:auto;max-height:500px}
+#map:active{cursor:grabbing}
+.gnode[role],.edge[role],#curve [role]{cursor:pointer}
+#map .gnode{cursor:grab}
+.gnode text{fill:white;pointer-events:none;font-family:var(--mono);font-weight:bold}
+.gnode .ring{stroke-opacity:0}
+.gnode.chosen .ring,.gnode[role]:hover .ring,.gnode[role]:focus-visible .ring{stroke-opacity:1}
+.route{stroke-width:1.5;opacity:.73}
+.edge.hot .route,.edge:focus-visible .route{opacity:1;stroke-width:2.8}
+.gnode,.edge{transition:opacity .21s}
+.gnode.dim{opacity:.32}.edge.dim{opacity:.12}
+.edge.flow .route{opacity:.6}.travel{stroke-dasharray:4 22;stroke-linecap:round;stroke-width:4;animation:move 1.6s linear infinite}
+@keyframes move{to{stroke-dashoffset:-78}}
+.hovering .gnode:not(.near){opacity:.23}.hovering .edge:not(.near){opacity:.07}
+.hovering .edge.near,.hovering .edge.near .route{opacity:1;stroke-width:2.8}
+#inspector{border-left:1px solid var(--line);padding:26px}
+#inspector h4{margin:25px 0 14px;font-size:24px}
+#inspector p{font-size:15px}#inspector .route-label{margin-bottom:25px}
+.attr{margin:20px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.attr span,#inspector .fine{color:var(--muted);font-size:13px}
+.attr b{font:14px/1.6 var(--mono);color:#98cfff}
+.edge-items{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;max-height:166px;overflow:auto}
+.edge-items button{font:14px/1.6 var(--mono);background:#ffffff0c;padding:6px 10px;border-radius:5px}
+.edge-items button:hover,.edge-table button:hover{background:#ffffff19}
+.edge-table{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;margin-bottom:22px}
+.edge-table button{display:grid;grid-template-columns:40px 1fr auto;text-align:left;align-items:center;background:#ffffff09;padding:12px 16px;gap:4px;border-radius:5px}
+.edge-table small{color:var(--muted)}
+.after-link{margin-top:26px}
+.lab-layout,.gnn-grid,.attention-layout{display:grid;grid-template-columns:42% minmax(0,1fr)}
+.lab-input,.path-options,.gnn-grid>div:first-child{border-right:1px solid var(--line)}
+.lab-input{padding-top:22px;padding-bottom:22px}
+.slider{display:block;font-size:14px;color:var(--sub);margin:14px 0 0}
+.slider>span{display:flex;justify-content:space-between;align-items:center}
+.slider output{font:600 16px/1.3 var(--mono);color:var(--text)}
+input[type=range]{width:100%;appearance:none;height:20px;display:block;cursor:ew-resize;margin:4px 0 0;background:transparent;accent-color:var(--accent);border-radius:5px}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--pct),var(--line) var(--pct));height:4px;border-radius:4px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;background:var(--accent);border-radius:50%;margin-top:-6px;border:2px solid var(--card);box-shadow:0 0 0 1px var(--accent)}
+input[type=range]::-moz-range-track{background:var(--line);height:4px}input[type=range]::-moz-range-progress{background:var(--accent);height:4px}
+.interaction{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;margin-top:10px}
+.interaction input{width:18px;height:18px;accent-color:var(--teal);margin:0}
+.divider{height:1px;background:var(--line);margin:19px 0 15px}
+.verdict{display:flex;flex-direction:column;background:linear-gradient(0deg,#fff,#fffcf7)}
+.pair{display:flex;align-items:center;justify-content:center;gap:6%;margin:34px 0}
+.pair>div{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:90px;font-size:14px}
+.pair .ico{width:66px;height:66px;border-radius:50%;padding:16px;background:var(--ink);color:white;box-shadow:0 0 0 6px color-mix(in srgb,var(--ink) 11%,transparent)}
+.bridge{display:block;text-align:center;font-size:14px;color:var(--burn);width:30%;margin-top:-58px}
+.bridge i{display:block;margin-top:12px;border-bottom:2px dashed currentColor;position:relative}
+.bridge.pass{color:var(--teal)}.bridge.pass i{border-bottom-style:solid}
+.bridge i:after{content:"";position:absolute;width:9px;height:9px;transform:rotate(45deg);border-top:2px solid;border-right:2px solid;right:0;top:-4.5px}
+.bridge:not(.pass) i:after{border:0;content:"×";width:24px;height:24px;line-height:22px;right:calc(50% - 12px);top:-11px;transform:none;background:white;font-size:23px}
+.meter strong{font:600 29px/1.2 var(--mono)}
+.track{background:var(--line);height:9px;position:relative;margin:16px 0 9px;border-radius:4px}
+.track i{display:block;height:100%;border-radius:4px}
+.track b{width:3px;height:23px;top:-7px;position:absolute;background:var(--text);border-radius:2px}
+#because{font-size:15px;margin:21px 0;min-height:50px}
+#arithmetic{font-size:14px;margin-top:auto;background:var(--paper);border-radius:8px;padding:16px 20px;color:var(--sub)}
+#arithmetic span{display:inline-block;margin-right:15px}
+#arithmetic div{font:15px/1.5 var(--mono);margin-top:6px;color:var(--text)}
+.lab-end{display:grid;grid-template-columns:1fr 1fr auto;gap:45px;align-items:center;padding:22px 32px;background:#fdfcf9}
+.lab-end .slider{margin-top:0}
+#exposure{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:5px}
+.exposed{display:flex;gap:4px}.exposed i{width:9px;height:9px;background:var(--line);border-radius:50%}
+.exposed i.on{background:var(--accent)}
+.gnn-grid{grid-template-columns:53% minmax(0,1fr)}
+.stepnav{display:flex;border-bottom:1px solid var(--line)}
+.stepnav button{flex:1;padding:17px 4px;border-bottom:3px solid transparent;font-size:15px;color:var(--sub)}
+.stepnav button:hover{background:var(--paper)}.stepnav button[aria-pressed=true]{border-color:var(--accent);color:var(--burn);font-weight:bold;background:#fef6f2}
+.stepnav span{font:14px/1.5 var(--mono);margin-right:7px}
+.smallmap{display:block;margin:18px auto;width:100%;height:auto;max-height:360px}
+.legend{justify-content:center}
+#message-state{background:var(--paper);padding-bottom:18px}
+#message-state .eyebrow{margin-bottom:10px}
+#message-state p,.path-preview p{font-size:15px;margin-top:12px}
+#message-state h3{font-size:26px}
+.matrix{margin-top:16px;max-height:280px;overflow-y:auto;padding-right:6px}
+.vector-row{margin-bottom:10px}.vector-row small{display:block;margin-bottom:4px;color:var(--sub)}
+.vector{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.vector>span{background:rgba(var(--rgb),var(--a));font:14px/1.3 var(--mono);padding:9px 0;text-align:center;border-radius:4px;color:#131415}
+.in-neighbors{display:grid;gap:8px;font-size:14px}.in-neighbors b{margin-right:8px;color:var(--teal)}
+.attention-layout{grid-template-columns:minmax(405px,44%) minmax(0,1fr)}
+#paths-list{margin:18px -9px}
+#paths-list button{display:grid;grid-template-columns:24px 136px 1fr 65px;gap:9px;padding:12px;width:100%;align-items:center;font-size:14px;text-align:left;color:var(--sub);border-radius:6px}
+#paths-list button:hover,#paths-list button[aria-pressed=true]{background:color-mix(in srgb,var(--pc) 14%,transparent);color:var(--text)}
+#paths-list button b{font-family:var(--mono);font-size:15px;color:var(--pc)}
+#paths-list i,.bars i,.abl-row i{display:block;background:#ffffff11;height:8px;border-radius:3px}
+#paths-list u,.bars u,.abl-row u{display:block;height:100%;border-radius:inherit;background:var(--pc);transition:width .22s ease-out}
+#paths-list strong{font:500 14px/1.3 var(--mono);text-align:right}
+.sim-field{border-top:1px solid var(--line);padding:6px 0 20px}
+.path-preview{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(#ffffff0d 1px,transparent 1px) 0 0/18px 18px}
+#path-readout{border-top:1px solid var(--line);padding-top:20px;min-height:160px}
+.pool-formula{font:19px/1.5 var(--mono);overflow-wrap:anywhere}
+#path-readout .fine{margin-top:10px}
+.pool-example{margin:0 0 24px;padding:18px 24px;background:#f8f8f5;color:#222;--line:#d4d7d8;--card:white;--text:#18342d;--sub:#4c5051;--muted:#616667;--burn:#bf381d;border-radius:10px;color-scheme:light}
+.pool-example p{margin-top:16px}.pool-line{display:grid;grid-template-columns:154px 1fr;align-items:center;gap:8px 12px;font-size:14px;margin:12px 0}
+.pool-line select{justify-self:start}.pool-line:last-child{font-weight:bold}
+@media(max-width:760px){.pool-line{grid-template-columns:1fr;gap:4px}.pool-example{padding:16px}.pool-line .vector span{font-size:12px}}
+@media(max-width:375px){.pool-line .vector span{font-size:10px}}
+.pattern{margin-top:58px}.pattern p{margin-top:12px}
+.spectrum{display:flex;gap:5px;margin:28px 0 22px}
+.spectrum button{padding:19px 0;font:16px/1.3 var(--sans);color:#11171a;background:var(--pc);border-radius:6px}
+.spectrum b{padding-right:7px;font-family:var(--mono);letter-spacing:.04em}
+.spectrum button[aria-pressed=true]{outline:2px solid var(--pc);outline-offset:3px}
+#examples{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:10px}
+.pipeline-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.pipeline-steps button{position:relative;text-align:left;padding:18px 13px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.pipeline-steps button[aria-pressed=true]{background:var(--text);color:#fff;border-color:var(--text)}
+.pipeline-steps button:not(:last-child):after{position:absolute;right:-18px;top:40%;content:"→";color:var(--muted)}
+.pipeline-steps b{display:block;font-size:19px;margin:9px 0}
+.pipeline-steps span,.pipeline-steps small{font:13px/1.5 var(--mono)}
+.pipeline-steps span{color:var(--accent);font-weight:bold}.pipeline-steps small{letter-spacing:-.06em}
+.stage-info{padding:28px 0;flex-wrap:nowrap;gap:4%}
+#description{min-height:130px;flex:1;max-width:700px}
+#description p{font-size:15px;margin:12px 0}
+.case-result{background:#f0efe9;display:grid;grid-template-columns:.85fr 1fr;gap:6%;align-items:center;padding:24px 36px;border-radius:12px;margin:12px 0}
+.result-title{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.case-result .scores{border:0;margin:0 0 12px;padding:0;gap:0;justify-content:space-between}
+.case-result .scores b{font-size:32px}
+
+h1{letter-spacing:-.035em;font-weight:780}
+.intro p{text-wrap:balance}
+@media(min-width:1600px){.wrap{width:min(86%,1400px)}}
+@media(max-width:1240px){
+ .wrap{width:89%}.graph-bar{gap:14px;padding:16px 20px}.graph-bar .segment button{padding:9px}
+ .node-filters{gap:10px}.btn{padding:0 21px;height:51px}.bar{gap:15px}
+ .intro .eyebrow{font-size:12px}.case-layout{gap:4%}.scores{gap:9%}
+ .pipeline-steps{gap:16px}.pipeline-steps button{padding:14px 9px}.pipeline-steps button:not(:last-child):after{right:-15px}.pipeline-steps small{font-size:12px}
+ .vector>span{font-size:12px}
+}
+@media(max-width:1080px){
+ .wrap{width:92%}#links{gap:17px}#links a{font-size:14px}.intro p{max-width:24em;font-size:16px}
+ #cover{width:103%}.stat{gap:15px}.stat b+span{font-size:14px}.stat-icon .ico{width:27px}
+ .graph-layout{grid-template-columns:minmax(0,2fr) minmax(280px,1fr)}.filters{padding:14px}.map-tools{padding:12px}
+ #inspector{padding:20px}.stepnav button{font-size:14px}.stepnav span{display:block}
+ .gnn-grid{grid-template-columns:1fr 1fr}.tabbar button{padding:10px 17px}
+ .voice{font-size:14px;grid-template-columns:98px auto}.poster{aspect-ratio:.59}.case-reader p{font-size:14px}.poster small{font-size:13px}
+ .segment button{padding:9px 12px}.legend{gap:10px}.matrix{max-height:244px}
+ .lab-end{gap:18px}.pipeline-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.pipeline-steps button{padding:13px 20px}.pipeline-steps button:nth-child(3):after{display:none}
+ .pipeline-steps b{display:inline-block;margin:0 0 8px 10px;font-size:16px}.pipeline-steps small{display:block;font-size:14px}
+}
+@media(max-width:990px){
+ :root{--bar:66px}
+ #menu{display:flex}#links{display:none}#links.open{display:grid;position:absolute;top:100%;left:0;right:0;padding:16px 4%;background:var(--paper);height:auto;grid-template-columns:repeat(3,1fr);gap:5px 18px;box-shadow:0 15px 18px #0001}
+ #links .only-small{display:flex}#links a{padding:12px 4px;justify-content:center}#links a.active:after{display:none}#links a.active{background:#ffefe7;border-radius:8px}
+ .bar .notes{margin-left:auto}.brand{font-size:21px}.brand img{width:32px;height:32px}
+ .hero{padding:32px 0 42px}.intro{padding:10px 0}.intro .eyebrow{gap:9px;font-size:11px;letter-spacing:.07em;margin-bottom:21px}.eyebrow i{width:22px}
+ h1{font-size:5vw;letter-spacing:-.05em}.intro p{font-size:15px;max-width:23em;margin:18px 0 24px}.btn{font-size:15px;height:46px;padding:0 16px;gap:9px}
+ #cover{margin-left:0;width:100%}#cover figcaption{bottom:-8%;font-size:12px}.stats{padding:28px 0}.stat{gap:10px}.stat b{font-size:27px}.stat b+span{font-size:12px}.stat small{font-size:13px}.stat-icon .ico{width:22px}
+ .case-layout{grid-template-columns:.9fr 1.1fr}.posters{gap:10px}.poster{padding:11px}.poster small{font-size:11px}.poster b{font-size:19px}.scores{gap:7%;margin:14px 0 10px;padding:14px 0}.scores b{font-size:24px}
+ .graph-bar{justify-content:center}.graph-layout{grid-template-columns:1fr}
+ .map-tools,.filters{padding:16px 22px}#inspector{border-left:0;border-top:1px solid var(--line)}#map{max-height:415px}
+ #inspector h4{margin:12px 0}.attr{margin:13px 0;padding:9px 0}.edge-items{max-height:90px}
+ .lab-layout{grid-template-columns:40% minmax(0,1fr)}.pair{gap:4%}.attention-layout{grid-template-columns:minmax(340px,45%) minmax(0,1fr)}
+ #paths-list button{padding:11px 7px;font-size:13px;gap:5px;grid-template-columns:23px 120px 1fr 55px}#paths-list strong{font-size:12px}
+ .path-preview{justify-content:start}.pool-formula{font-size:16px}
+ .compare-layout{grid-template-columns:minmax(0,2.2fr) minmax(210px,1fr);gap:18px}
+ .bar-line{grid-template-columns:110px minmax(0,1fr) 74px;gap:9px;font-size:13px;padding:14px 5px}.bar-line b{font-size:13px}.axis{font-size:12px}
+ .heat{grid-template-columns:38px repeat(6,1fr)}.heat button,.tick{font-size:12px}
+ .abl-row{grid-template-columns:minmax(220px,1fr) 1fr 86px 124px;gap:10px}.temps div{padding:18px 8px}
+}
+@media(max-width:760px){
+ .wrap{width:90%}.hero{grid-template-columns:1fr;gap:8px;padding:42px 0 55px}.intro{padding:0}.intro .eyebrow{font-size:12px;gap:12px}.intro p{max-width:29em;font-size:16px}
+ h1{font-size:clamp(36px,9.8vw,63px);letter-spacing:-.045em}#cover{width:100%;max-width:520px;justify-self:center;margin:0}
+ #home:before{inset:28% 0 150px 0}#cover figcaption{right:0;bottom:-30px}
+ .stats{grid-template-columns:1fr 1fr;gap:28px 0}.stat{justify-content:start;padding-left:10%;gap:15px}.stat:nth-child(3){border:0}.stat-icon .ico{width:26px}.stat b{font-size:30px}
+ .chapter{padding:66px 0}.chapter-head{margin-bottom:28px}.chapter-head p{font-size:16px}.eyebrow{font-size:12px;margin-bottom:14px}h2{font-size:32px;line-height:1.38;text-wrap:balance}
+ .case-layout,.gnn-grid,.attention-layout,.lab-layout,.compare-layout,.case-result,.future-list{grid-template-columns:1fr;gap:0}
+ .case-layout{gap:32px}.poster{aspect-ratio:.78;padding:17px}.poster:before{background-size:200% auto}.poster small{font-size:12px}
+ .scores,.case-result .scores{justify-content:space-between}.voice{font-size:15px}.case-reader p{font-size:15px}
+ .graph-bar,.graph-bottom,.lab-top,.lab-end{padding:16px;gap:16px}
+ .graph-bar .segment{justify-content:center}.graph-bar .segment button{font-size:13px;padding:8px 6px}
+ .map-tools,.filters{padding:14px 16px}.node-filters{gap:8px 12px}.graph-bottom .row{flex-basis:100%;align-items:start}
+ .edge-table{grid-template-columns:1fr}.graph-bottom .fine{width:100%}
+ .lab-end{grid-template-columns:auto}.lab-end button{justify-self:start}.lab-input,.path-options,.gnn-grid>div:first-child{border-right:none;border-bottom:1px solid var(--line)}
+ .gnn-grid .smallmap,.path-preview .smallmap{max-height:285px}
+ .stepnav{display:grid;grid-template-columns:repeat(4,1fr);padding-top:6px}.stepnav button{font-size:13px;padding:10px 2px}.stepnav span{margin:0;font-size:12px}
+ .matrix{max-height:315px}.gnn-grid .legend{font-size:12px}.vector>span{font-size:14px}
+ .spectrum button{font-size:14px}.pattern{margin-top:38px}#examples{gap:7px;font-size:15px}
+ .pane{padding:20px}.pair>div{min-width:78px;font-size:13px}.pair{margin:30px 0}
+ .pipeline-steps button{padding:13px 10px}.pipeline-steps b{font-size:15px;margin-left:6px}.pipeline-steps small{font-size:12px}
+ .stage-info{flex-wrap:wrap;gap:18px}.case-result{padding:20px 22px;gap:20px}.case-result .scores b{font-size:25px}
+ #description{flex-basis:100%;min-height:150px}
+ .tabbar .segment{display:flex}.tabbar .segment button{flex:auto;font-size:14px}.metric-select{margin:16px 0}
+ .chart-head h3{font-size:23px}.chart-head{gap:10px}
+ .compare-layout{gap:22px}.comparison{padding:17px}.comparison strong{font-size:28px}#model-focus{min-height:auto}
+ .abl-row{grid-template-columns:minmax(0,1fr) 72px 115px;gap:5px;padding:9px 5px}.abl-row i,.abl-head span:nth-child(2){display:none}.abl-row>span:first-child b{display:block}
+ .future-list summary{font-size:16px;padding:20px 0}footer .wrap{gap:12px}footer .wrap>span{order:3;width:100%}dialog{padding:22px}
+}
+@media(max-width:510px){
+ :root{--bar:60px}.bar{gap:9px}.brand{font-size:18px;gap:7px}.brand img{width:29px;height:29px}
+ .notes{padding:7px 9px;font-size:13px;gap:6px}.bar .square{height:34px;width:34px}
+ .intro p{font-size:15px;line-height:1.85;margin:20px 0 23px}.hero{padding:39px 0 56px;gap:18px}.intro .eyebrow{margin-bottom:19px;font-size:11px;letter-spacing:.07em}
+ #cover{width:100%}.orb-name{font-size:11px;padding:1px 4px}.orb{width:9.8cqw;height:9.8cqw}.orb svg{width:5.4cqw;height:5.4cqw}
+ .stat{padding-left:5%;gap:10px}.stat:nth-child(even){padding-left:12%}.stat b{font-size:24px;gap:4px}.stat b+span{font-size:11px}.stat-icon .ico{width:21px}.stat:last-child small{font-size:17px}
+ .stat:last-child{padding-left:8%}.stats{gap:24px 0}.stat small{font-size:11px}
+ h2{font-size:29px}.chapter-head p{font-size:15px}.chapter{padding:55px 0}
+ .poster{aspect-ratio:.64;padding:12px}.posters{gap:13px}.poster b{font-size:18px}.poster small{font-size:11px}
+ .voice{grid-template-columns:88px auto;font-size:14px}.fine{font-size:12px}.scores span{font-size:12px}
+ .graph-bar,.graph-bottom,.lab-top,.lab-end,.pane,#inspector{padding:16px}.graph-bar{gap:10px}.panel{border-radius:12px}
+ .graph-bar .segment button{font-size:12px}.node-filters{font-size:12px;gap:3px 10px}
+ .map-tools{font-size:12px;justify-content:center;gap:9px}.map-tools .controls{gap:6px}
+ #map{min-height:230px}.square{width:36px;height:36px}
+ .lab-top .segment button,.metric-select .segment button,.result-title .segment button{font-size:13px;padding:8px 10px}
+ #arithmetic{padding:12px;font-size:13px}#arithmetic div{font-size:13px}.meter strong{font-size:24px}
+ .gnn-grid .legend{font-size:11px}.gnn-grid select{font-size:13px;padding:7px}
+ .controls{gap:5px}.counter{font-size:12px;min-width:60px}.vector>span{font-size:12px}
+ #paths-list button{grid-template-columns:22px 113px 1fr 54px;font-size:12px}
+ .spectrum button{font-size:13px;padding:11px 0}.spectrum b{display:block;padding-right:0}
+ .pipeline-steps{gap:8px}.pipeline-steps button{padding:10px 5px;text-align:center}.pipeline-steps button:not(:last-child):after{display:none}
+ .pipeline-steps small{font-size:10px}.pipeline-steps b{font-size:14px}.pipeline-steps span{font-size:10px}
+ .case-result{padding:18px 14px}.scores b,.case-result .scores b{font-size:22px}
+ .bar-line{grid-template-columns:94px minmax(0,1fr) 68px;font-size:12px;gap:4px;padding:12px 3px}.bar-line b{font-size:12px}
+ .bar-line i{height:14px}.axis .both{font-size:10px}.axis .both span:nth-child(even){display:none}
+ .abl-row{grid-template-columns:1fr 52px 88px;padding:10px 0;gap:3px;font-size:12px}.abl-row>b,.abl-row>span:nth-child(3){font-size:12px}
+ .abl-row>span:first-child b{font-size:12px}.heat{grid-template-columns:27px repeat(6,minmax(0,1fr));gap:2px}
+ .heat button,.tick{font-size:clamp(8px,2.55vw,13px);padding:13px 0;letter-spacing:-.05em}.heat button[aria-pressed=true]{outline-width:2px}
+ #curve text{font-size:19px}.temps{gap:4px}.temps div{padding:14px 0;gap:14px}.temps b{font-size:13px}.temps small,.temps span{font-size:11px}
+ .tabbar .segment button{padding:7px 8px;font-size:13px}td,th{font-size:13px;padding:7px 2px}
+}
+@media(max-width:365px){.intro .actions{gap:8px}.btn{padding:0 13px;font-size:14px}.stat{gap:6px}.stat-icon .ico{width:17px}.stat b+span{font-size:10px}.vector>span{font-size:10px}.stat:last-child{padding-left:4%}.node-filters{gap:4px}.controls .square{width:31px}.controls select{padding:7px 4px}.segment button{padding:7px}.pair>div{min-width:70px}.pair{gap:4px}.sim-field .slider{font-size:13px}.pipeline-steps small{font-size:9px}.temps b{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:after,*:before{animation:none!important;transition:none!important}}
+
+.tour-link{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--sub);padding:11px 3px;white-space:nowrap;margin-left:5px}
+.tour-link:hover{color:var(--burn)}
+.touring .bar{display:none}
+#tour{display:flex;height:100%;align-items:center;gap:24px}
+.tour-counter{font:600 16px var(--mono);color:var(--burn)}
+.tour-copy{display:flex;align-items:center;gap:22px;flex:1}
+.tour-copy span{font-size:14px;color:var(--sub)}
+#tour .controls{flex-wrap:nowrap}
+.touring .chapter-head{margin-bottom:34px}.touring .chapter-head p{visibility:hidden}
+#map .gnode text,#path-map .gnode text,#reception .gnode text{font-weight:650}
+#reception:not(.receiving) .route{opacity:.36}
+#reception.receiving .gnode.dim{opacity:.55}
+.gnn-board .travel,.explorer .travel{animation-iteration-count:2}
+.paused .travel,.frozen .travel{animation-play-state:paused!important}
+#path-map .travel{stroke-dasharray:2 45}
+#message-state{min-height:440px}
+#path-caption{font-size:18px}
+.map-tools{margin-top:auto}
+#inspector .edge-items{scrollbar-width:thin}
+#result-panel,.explorer,.gnn-board,.lab-wrap,.attention-layout{scroll-margin-top:12px}
+.chapter-head p{max-width:60em;text-wrap:pretty}
+@media(min-width:991px){
+ .chapter{padding-top:clamp(66px,5.6vw,88px);padding-bottom:clamp(72px,6.4vw,105px)}
+ .chapter-head{margin-bottom:32px}.chapter-head .eyebrow{margin-bottom:12px}
+ .chapter-head p{margin-top:13px}
+ .gnn-grid{min-height:490px}
+ .touring .explorer .graph-bar,.touring .explorer .graph-bottom{padding-block:12px}
+ .touring #map{max-height:calc(100vh - 360px)}
+ .touring .filters,.touring .map-tools{padding-block:12px}
+ .touring .explorer #inspector{padding:18px}
+ .touring #inspector h4{margin:14px 0 8px;font-size:22px}
+ .touring #inspector .attr{margin-block:10px;padding-block:10px}
+ .touring .attention-layout .pane,.touring .lab-wrap .pane{padding:20px}
+ .touring #paths-list button{padding-block:10px}
+ .touring .lab-top,.touring .lab-end{padding-block:12px}
+}
+@media(min-width:761px) and (max-height:830px){
+ .hero{padding-top:9px;padding-bottom:28px}
+ #cover{width:min(100%,82vh);margin-inline:auto}
+ .intro p{margin:18px 0 26px}
+ .intro .eyebrow{margin-bottom:18px}
+ .stats{padding:28px 0}
+ .chapter{padding-block:60px}
+ .touring .gnn-grid{min-height:435px}
+ .touring .smallmap{max-height:285px}
+ .touring .lab-input .slider,.touring .sim-field .slider{margin-top:8px}
+ .touring .divider{margin:10px 0}
+ .touring #paths-list{margin-block:10px}
+ .touring .graph-bar,.touring .graph-bottom{padding-block:12px}
+ .touring #result-panel{padding:23px}
+}
+@media(max-width:1060px){.tour-link{margin-left:0}.tour-copy{display:grid;gap:3px}.tour-copy span{font-size:12px}}
+@media(min-width:761px) and (max-width:990px){.tour-link{display:none}}
+@media(max-width:760px){
+ #tour{gap:8px}.tour-counter{font-size:13px}#tour .controls{gap:5px}.tour-copy span{display:none}.tour-copy{font-size:13px;line-height:1.35}
+ #tour .small{padding:9px;font-size:12px}#tour .small svg{display:none}#tour .square{width:30px;height:34px}
+ #message-state{min-height:320px}
+ .tour-link{font-size:13px}.intro .actions{gap:10px}
+ #map .gnode text,#reception .gnode text,#path-map .gnode text{font-size:18px}
+ .gnode>g{transform:scale(1.35)}.gnode .ring{r:31px}
+ .gnode{stroke-width:2.5px}
+ .gnode text{stroke-width:0}
+ .gnode .ring{stroke-width:2}
+ .route{stroke-width:2.2}
+ .path-preview .smallmap{max-height:240px}
+ .path-preview{padding-top:20px}
+}
+@media(max-width:410px){.intro .actions{gap:8px}.intro .btn{padding:0 12px;font-size:14px}.tour-link{font-size:12px;gap:3px}}
+@media(max-width:359px){.tour-link{display:none}}
+
+#result-panel{padding:clamp(18px,3vw,38px)}
+.eval-head{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.eval-grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(24px,5vw,80px);padding-top:24px}
+.eval-grid>div{min-width:0}
+.eval-row{display:grid;grid-template-columns:4em 1fr 3em;align-items:center;gap:10px;margin:13px 0;font-size:14px}
+.eval-row b{text-align:right}
+.eval-track{height:12px;background:var(--bg);border-radius:3px;overflow:hidden}
+.eval-track i{display:block;height:100%;background:var(--teal)}
+.eval-row[data-film-label="D"] .eval-track i{background:var(--accent)}
+.eval-input .slider{margin-top:24px}
+.eval-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--sub);font-size:14px}
+.eval-metrics strong{display:block;color:var(--text);font:700 clamp(34px,4vw,60px)/1.3 var(--mono);letter-spacing:-.05em}
+#eval-rmse{color:var(--burn)}
+#eval-note{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;font-size:15px;min-height:calc(5.4em + 17px)}
+@media(max-width:780px){
+ .eval-grid{grid-template-columns:1fr;gap:18px;padding-top:18px}
+ .eval-head{padding-bottom:14px}
+ .eval-row{margin:9px 0}
+ .eval-input .slider{margin-top:16px}
+ .eval-metrics{font-size:13px}
+ #eval-note{margin-top:10px;padding-top:10px}
+}
+
+.lab-brief{display:none}
+.stat:last-child small{font:500 15px/1 var(--sans);color:var(--sub)}
+.case-reader p{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#pipeline p.fine{margin-top:12px}
+.pattern p{margin-top:12px}
+@media (max-width:900px){
+ .lab-brief{display:block;position:sticky;bottom:10px;z-index:2;background:#fff3ee;color:#943617;
+   padding:10px 12px;border:1px solid #eeccbf;border-radius:8px;margin:15px 0 0;text-align:center;
+   font-size:13px;font-weight:650;pointer-events:none}
+ .lab-brief.accepted{color:#116251;background:#edf9f4;border-color:#baded1}
+}
+@media(max-width:510px){.stat:last-child small{font-size:11px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#cases">跳至研究案例</a>
+<header id="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#home"><img src="assets/icon.svg" width="36" height="36" alt="">HGPA-OD</a>
+    <nav id="links" aria-label="章节导航"></nav>
+    <button class="outline notes" data-notes>研究说明</button>
+    <button id="menu" class="square" aria-expanded="false" aria-controls="links" aria-label="展开章节"></button>
+  </div>
+  <div id="tour" class="wrap" hidden></div>
+  <div id="progress"></div>
+</header>
+<main>
+  <section id="home">
+    <div class="wrap hero">
+      <div class="intro">
+        <div class="eyebrow"><i></i> 本科毕业设计 <span>/</span> 已完成 · 未发表</div>
+        <h1>如何用图模型<br>预测电影<em>口碑</em>？</h1>
+        <p>从豆瓣影评到微博讨论，哪些信息能用于预测电影评分？用一张教学图，看看模型如何建立连接、传递消息和分配权重。</p>
+        <div class="actions"><a href="#cases" class="btn primary" id="begin">开始探索</a><a href="#lab" class="btn outline" id="overview">观点实验室</a><button id="tour-start" class="tour-link">3 分钟导览</button></div>
+      </div>
+      <figure id="cover" aria-label="可交互的电影口碑网络示意"></figure>
+    </div>
+    <div class="wrap" id="stats"></div>
+  </section>
+  <section id="cases" class="chapter"><div class="wrap"></div></section>
+  <section id="graph" class="chapter dark"><div class="wrap"></div></section>
+  <section id="lab" class="chapter"><div class="wrap"></div></section>
+  <section id="gnn" class="chapter soft"><div class="wrap"></div></section>
+  <section id="paths" class="chapter dark"><div class="wrap"></div></section>
+  <section id="pipeline" class="chapter"><div class="wrap"></div></section>
+  <section id="results" class="chapter soft"><div class="wrap"></div></section>
+  <section id="future" class="chapter"><div class="wrap"></div></section>
+</main>
+<footer><div class="wrap"></div></footer>
+<dialog id="notes" aria-labelledby="notes-title"></dialog>
+<noscript>HGPA-OD 使用异构图和路径注意力建模电影评价。请启用 JavaScript 查看教学实验，所有互动均使用虚构示例。</noscript>
+<script>'use strict';
+(()=>{
+const toy={"status":"illustrative","notice":"完全虚构的教学图，非样本抽取。用户列为编号、横坐标、纵坐标、示例十分制评分和二维单位向量的角度。关系表按方向记录。示意图只用于演算，不对应真实电影。暴露顺序固定以便比较。","nodes":[["U1",165,123,8,20],["U2",293,80,7,2],["U3",430,128,6,65],["U4",312,210,9,25],["U5",140,262,5,139],["U6",252,337,8,36],["U7",427,320,7,54],["U8",537,229,4,156],["U9",546,59,8,10],["U10",560,392,7,31],["E1",239,198,8,21],["E2",425,236,6,59],["E3",352,402,8,25],["W",54,85],["C",77,395],["M",685,214]],"follows":[["U1","E1"],["U2","E1"],["U3","E2"],["U6","E3"],["U7","E2"],["U8","E2"]],"reply":[["U2","U3"],["U1","U2"],["U5","U6"],["U9","U3"],["U4","E1"],["U7","E3"],["E2","U4"],["E1","U5"],["E3","E2"],["U10","U7"]],"exposureOrder":["U1","U2","U5","U4","U6","U3","U7","U8","U10","U9"],"logits":[0.4,5.2,-0.8,2.9,2.3,-1.2,0.3,1],"lab":{"sourceRating":8,"targetRating":6,"cos":0.5,"interaction":true},"hiddenDemo":6};
+// Independent, deterministic teaching computations. No learned parameters or score inference.
+function opinion(cos,a,b,w) {
+  const text=(cos+1)/2, rating=1-Math.min(Math.abs(a-b)/10,1);
+  return {text,rating,sim:w*text+(1-w)*rating};
+}
+function accepts(sim,threshold,interacts=true) {
+  return interacts && sim+1e-12>=threshold;
+}
+const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const meanV=vs=>vs[0].map((_,i)=>avg(vs.map(v=>v[i])));
+const addV=(a,b)=>a.map((v,i)=>v+b[i]);
+const cosV=(u,v)=>Math.min(1,Math.max(-1,u.reduce((s,x,i)=>s+x*v[i],0)/(Math.hypot(...u)*Math.hypot(...v))));
+function softmax(logits,t) {
+  if(!(t>0)) throw new RangeError('T must be positive');
+  const peak=Math.max(...logits);
+  const exps=logits.map(x=>Math.exp((x-peak)/t));
+  const sum=exps.reduce((x,y)=>x+y,0);
+  return exps.map(x=>x/sum);
+}
+function teachingGraph(data,p) {
+  const nodes=data.nodes.map(([id,x,y,s,a])=>{
+    const h=a==null?null:[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)];
+    return {id,k:id[0],x,y,s,h,sd:0};
+  });
+  const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
+  const ord=nodes.filter(n=>n.k==='U'), experts=nodes.filter(n=>n.k==='E');
+  by.W.h=[.8,.6]; by.W.s=0; by.W.sd=10;
+  for(const key of ['C','M']){
+    const list=key==='C'?ord:[...ord,...experts];
+    const n=by[key];
+    n.h=meanV(list.map(u=>u.h));
+    n.s=avg(list.map(u=>u.s));
+    n.sd=Math.sqrt(avg(list.map(u=>(u.s-n.s)**2)));
+  }
+  const edges=[];
+  const insert=(a,b,r,step,sim)=>edges.push({id:a+'-'+b+'-'+r,a,b,r,step,sim});
+  for(const u of [...ord,...experts]) insert(u.id,'M',u.k==='E'?1:2,1);
+  for(const [a,b] of data.reply) insert(a,b,81+(a[0]==='E'?2:0)+(b[0]==='E'?1:0),2);
+  for(const [u,e] of data.follows) insert(e,u,4,3);
+  function gate(a,b,r,threshold){
+    const u=by[a],v=by[b],s=opinion(cosV(u.h,v.h),u.s,v.s,p.omega).sim;
+    if(accepts(s,threshold))insert(a,b,r,3,s);
+  }
+  // Directed interactions in this illustrative data follow the recorded action.
+  const actions=new Set([...data.follows,...data.reply].map(pair=>pair.join('/')));
+  for(const pair of actions){
+    const [a,b]=pair.split('/');
+    if(a[0]!=='U')continue;
+    if(b[0]==='U') gate(a,b,7,p.hk);
+    else gate(a,b,5,p.asym);
+  }
+  for(const e of experts) gate('C',e.id,6,p.cp);
+  for(const u of data.exposureOrder.slice(0,Math.round(ord.length*p.rho)))insert('W',u,3,4);
+  return {nodes,edges,by};
+}
+function propagate(graph) {
+  const {nodes,edges}=graph;
+  const act=x=>Math.max(x,.01*x);
+  function norm(v){
+    const m=avg(v), sd=Math.sqrt(avg(v.map(x=>(x-m)**2))+1e-5);
+    return v.map(x=>(x-m)/sd);
+  }
+  // Six-dimensional toy matrices seeded by type, relation and layer for repeatable demonstrations.
+  function linear(v,seed){
+    return Array.from({length:6},(_,i)=>v.reduce((s,x,j)=>s+x*Math.sin((i+1)*(j+2)*1.47+seed*.73+j*seed*.27)*.44,0));
+  }
+  const table=f=>Object.fromEntries(nodes.map(n=>[n.id,f(n)]));
+  const inputs=table(n=>[...n.h,n.s/10,n.sd/10]);
+  const h0=table(n=>norm(linear(inputs[n.id],n.k.charCodeAt(0))).map(act));
+  function step(prev,l) {
+    const rows=table(n=>{
+      const groups={};
+      for(const e of edges.filter(e=>e.b===n.id)) (groups[e.r]??=[]).push(e.a);
+      const old=prev[n.id];
+      const rel=Object.entries(groups).map(([r,ids])=>{
+        const mean=meanV(ids.map(id=>prev[id])),seed=l*100+Number(r);
+        const m=addV(linear(old,seed),linear(mean,seed+0.51));
+        return {r,ids,mean,m};
+      });
+      const sum=rel.length?rel.map(r=>r.m).reduce(addV):Array(6).fill(0);
+      return {rel,sum,next:rel.length?addV(old,norm(sum).map(act)):old};
+    });
+    return {rows,h:table(n=>rows[n.id].next)};
+  }
+  const first=step(h0,1), second=step(first.h,2);
+  return {inputs,h0,first,second};
+}
+// Pedagogical path pooling, followed by fixed per-path linear maps.
+// Keeping scores separate lets the reader isolate the effect of temperature.
+function readoutExample(graph){
+  const h=propagate(graph).second.h;
+  const pool=kind=>meanV(graph.nodes.filter(n=>n.k===kind).map(n=>h[n.id]));
+  const E=pool('E'),U=pool('U'),EU=meanV([E,U]);
+  const s=[E,U,h.W,EU,EU,meanV([h.C,E]),U,EU];
+  const z=s.map((v,i)=>v.map((x,j)=>.6*x+.4*v[(i+j+1)%6]));
+  function combine(weights){
+    const parts=z.map((v,i)=>v.map(x=>x*weights[i]));
+    return {parts,g:parts.reduce(addV)};
+  }
+  return {s,z,combine};
+}
+if(typeof module!=='undefined' && module.exports)module.exports={readoutExample,opinion,softmax,accepts,teachingGraph,propagate,meanV};
+
+const $=(q,root=document)=>root.querySelector(q);
+const $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
+const iconPaths={
+ arrow:'M4 12h16m-6-6 6 6-6 6', down:'M12 3v18m-7-7 7 7 7-7', up:'M12 21V3m-7 7 7-7 7 7', launch:'M6 18 18 6M7 6h11v11',
+ file:'M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6m-6 4h4',
+ layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M19 5 5 19',
+ play:'M7 4v16l13-8z',pause:'M8 5v14M16 5v14',reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+ eye:'M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14',fit:'M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5',
+ prev:'M15 5l-7 7 7 7', next:'M9 5l7 7-7 7', fold:'m6 9 6 6 6-6',
+ cursor:'M5 3l15 9-7 1-3 7Z',person:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 21a7.5 7 0 0 1 15 0',
+ people:'M13 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2 20a7 6 0 0 1 14 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 4 6',
+ star:'m12 2 3.1 6.5 7.1 1-5.1 5 .9 7.1-6-3.4-6 3.4.9-7.1-5.1-5 7.1-1Z',
+ message:'M21 11a9 8 0 0 1-9 8 11 11 0 0 1-4-.7L3 20l1.4-4.7A9 8 0 1 1 21 11ZM8 10h8m-8 3h5',
+ film:'M3 9h18v12H3zM3 9l-1-4 18-4 1 4zM7 4l4 3.3M14 2.6l4 3.1',
+ network:'M13 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm-5 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm14-3a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9 8l-3 7m2 3 8-2M12 7l5 6',
+ chart:'M3 3v18h18M7 16l4-5 3 2 7-9m-6 0h6v6',trend:'m2 5 7 7 4-4 9 10m-7 0h7v-7',
+ hand:'M7 11V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7q0 7-6 7-4 0-6-3l-4-6q-1-3 2-2l2 3Z'
+};
+function icon(id,size=18) {
+ return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${id==='pause'?3:1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${iconPaths[id]}"/></svg>`;
+}
+function tool(id,title,key) {
+ return `<button type="button" class="square" aria-label="${title}" title="${title}" data-tool="${key||id}">${icon(id)}</button>`;
+}
+const fmt=n=>n.toLocaleString('en-US');
+const pad=n=>String(n).padStart(2,'0');
+const fixed=(v,n=2)=>{
+ const out=Number(v).toFixed(n);
+ return Number(out)===0?(0).toFixed(n):out;
+};
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const kinds={
+ U:['普通用户','#3879dc','person','在教学图中代表普通观众。','文本嵌入 · 评分 / 10 · 缺失标记'],
+ E:['专家用户','#149681','star','在教学图中代表专业影评人。','文本嵌入 · 评分 / 10 · 缺失标记'],
+ W:['微博舆论','#f05231','message','每部电影只有一个宏观微博节点，代表上映窗口内相关微博的整体语义。','微博向量均值 · 0 · 1'],
+ C:['群体聚合','#ce8b16','people','所有普通用户的集合摘要，作为集体压力的来源。','普通用户文本均值 · μ / 10 · σ / 10'],
+ M:['电影节点','#7463ae','film','一部电影对应一张图。电影节点汇集豆瓣评论和参与者评分统计，接收用户评价。','豆瓣文本均值 · μ / 10 · σ / 10']
+};
+const rels={
+ 1:['专家直接评价','E','M','专家发表评价或评分，指向电影节点。','评价行为',22],
+ 2:['普通用户直评','U','M','普通用户发表评论或评分，指向电影节点。','评价行为',23],
+ 3:['微博跨平台辐射','W','U','按暴露率 ρ 随机选取普通用户。这里的连线是有限暴露假设，无法据此识别谁看过微博。','随机假设',24],
+ 4:['意见领袖影响','E','U','普通用户关注了同片专家。沿关注行为的反向建边，无需通过相似度门槛。','关注推定',25],
+ 5:['普通用户反向影响','U','E','普通用户和专家有互动，且观点相似度达到反向影响阈值。','规则推定',28],
+ 6:['集体舆论压力','C','E','群体均值观点与专家观点足够接近，无需个人互动。','规则推定',30],
+ 7:['普通用户互动','U','U','两位普通用户存在互动，且其相似度达到有界信任阈值。','规则推定',26],
+ 8:['用户间回复','U','E','评分之外的长评讨论。四类回复在消息传递时分别处理，读出时统一归入 P8。','回复行为',32]
+};
+for(const [i,a,b] of [[81,'U','U'],[82,'U','E'],[83,'E','U'],[84,'E','E']]){
+ rels[i]=[kinds[a][0].replace('专家用户','专家')+'回复'+kinds[b][0].replace('专家用户','专家'),'','','长评下由回复者指向被回复者，保留双方的身份方向。','回复行为',32];
+ rels[i][1]=a;rels[i][2]=b;
+
+}
+const channels=[1,2,3,4,5,6,7,81,82,83,84];
+const pathColors=['','#22aa91','#548ff3','#f26746','#41c7c9','#e68bae','#e6ac40','#84aeff','#b799ec'];
+const pId=r=>r>=81?8:Number(r);
+const color=r=>pathColors[pId(r)];
+const dot=k=>`<i class="dot k${k}" style="--ink:${kinds[k][1]}"></i>`;
+const tag=(text,cls='')=>`<span class="tag ${cls}">${text}</span>`;
+const details=(title,body,open=false)=>`<details ${open?'open':''}><summary>${title}${icon('fold',17)}</summary><div class="disclose">${body}</div></details>`;
+function heading(number,en,title,desc) {
+ return `<div class="chapter-head"><div class="eyebrow"><b>${number}</b><i></i>${en}</div><h2>${title}</h2><p>${desc}</p></div>`;
+}
+function segment(labels,key,active=0,extra=''){
+ return `<div class="segment ${extra}" data-group="${key}">${labels.map((item,i)=>`<button data-index="${i}" aria-pressed="${active===i}">${item}</button>`).join('')}</div>`;
+}
+function bindGroup(root,key,handler) {
+ const group=$('[data-group="'+key+'"]',root);
+ group.onclick=e=>{
+   const b=e.target.closest('[data-index]'); if(!b)return;
+   selectGroup(root,key,+b.dataset.index);
+   handler(+b.dataset.index);
+ };
+}
+function selectGroup(root,key,index) {
+ $$('[data-group="'+key+'"] [data-index]',root).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+}
+function vector(values){
+ return `<span class="vector" aria-label="${values.map(x=>fixed(x)).join(', ')}">${values.map(x=>`<span style="--a:${clamp(.11+Math.abs(x)*.28,.11,.8)};--rgb:${x>=0?'42,131,202':'236,96,53'}">${fixed(x)}</span>`).join('')}</span>`;
+}
+function slider(key,label,min,max,step,value){
+ return `<label class="slider"><span>${label}<output id="val-${key}">${fixed(value)}</output></span><input id="${key}" aria-label="${label}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+}
+function fillSlider(input){
+ input.style.setProperty('--pct',100*(input.value-input.min)/(input.max-input.min)+'%');
+ const out=$('#val-'+input.id); if(out)out.textContent=fixed(input.value,input.step==='1'?0:2);
+}
+function transport(name,length,delay,onChange) {
+ const host=$('#'+name+'-player');
+ host.innerHTML=`<div class="controls">${tool('reset','回到第一步')} ${tool('prev','上一步')}${tool('play','播放')}${tool('next','下一步')}<span class="counter"></span><select aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>`;
+ let step=0, timer;
+ const play=$('[data-tool="play"]',host),speed=$('select',host);
+ function pause(){
+   host.closest(".panel")?.classList.add("paused");clearTimeout(timer);timer=null;play.innerHTML=icon('play');play.title='播放';play.setAttribute('aria-label','播放');
+ }
+ function at(n,stop=true) {
+   if(stop)pause();
+   step=clamp(n,0,length-1);
+   $('.counter',host).textContent=pad(step+1)+' / '+pad(length);
+   $('[data-tool="prev"]',host).disabled=!step;
+   $('[data-tool="next"]',host).disabled=step===length-1;
+   onChange(step,!!timer);
+   if(step===length-1)pause();
+   if(stop)host.closest(".panel")?.classList.remove("paused");
+ }
+ function run(){
+   if(step===length-1)at(0);
+   host.closest(".panel")?.classList.remove("paused");
+   const advance=()=>{at(step+1,false);if(step<length-1)timer=setTimeout(advance,delay/+speed.value)};
+   timer=setTimeout(advance,delay/+speed.value);
+   play.innerHTML=icon('pause');play.title='暂停';play.setAttribute('aria-label','暂停');
+ }
+ host.onclick=e=>{
+   const k=e.target.closest('[data-tool]')?.dataset.tool;
+   if(k==='play')timer?pause():run();
+   if(k==='reset')at(0);
+   if(k==='next')at(step+1);
+   if(k==='prev')at(step-1);
+ };
+ speed.onchange=()=>{if(timer){pause();run()}};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&timer)pause()}).observe(host.closest('section'));
+ return {at, pause,get step(){return step},get running(){return !!timer}};
+}
+// Teaching controls only. No research data or trained parameters are loaded.
+const defaults=Object.freeze({hk:.6,asym:.8,cp:.7,rho:.6,omega:.6});
+const graphBase=teachingGraph(toy,defaults);
+
+
+function setupCover(){
+ const root=$('#cover'),w=760,h=600;
+ const hubs=[['U',175,143],['E',559,122],['W',124,417],['C',595,434],['M',376,286]];
+ const dots=[],edges=[];
+ let seed=3187;
+ function rand(){ seed=(seed*16807)%2147483647;return seed/2147483647; }
+ for(const [k,x,y] of hubs)dots.push({k,x,y,main:true});
+ // A schematic neighbourhood around the five draggable type anchors.
+ const anchors=[
+  [33,180,0],[80,116,0],[125,67,0],[197,46,0],[284,89,0],[334,43,0],[401,73,0],[495,48,1],
+  [642,71,1],[681,147,1],[732,209,1],[648,242,1],[707,315,1],[685,428,1],[622,518,0],
+  [518,524,0],[457,558,0],[369,509,0],[277,548,0],[183,514,0],[69,475,0],[41,368,0],[82,288,0],
+  [292,162,0],[509,202,1],[543,339,1],[235,387,0],[162,248,0],[349,121,1],[453,460,0],[225,464,0]
+ ];
+ for(let i=0;i<90;i++){
+   let x,y,g;
+   if(i<anchors.length)[x,y,g]=anchors[i];
+   else {
+     let j=0,min;
+     do{
+       x=27+rand()*701;y=40+rand()*505;
+       min=Math.min(...dots.map(d=>Math.hypot(d.x-x,d.y-y)));
+       j++;
+     }while(j<150&&(min<42||Math.hypot((x-375)/156,(y-294)/135)<1||Math.hypot((x-380)/380,(y-286)/290)>1.1||hubs.some(([,a,b])=>Math.hypot(a-x,b-y)<84)));
+     if(j>=150)continue;
+     g=x>420&&y<346?1:0;
+   }
+   const k=g?'E':'U',tint=g?1:(x<220&&y>285?2:(x>436&&y>360?3:0));
+   dots.push({k,x,y,tint,r:rand()>.76?5.5+rand()*4:2.2+rand()*3.2});
+ }
+ const connect=(a,b,strong=false)=>{
+   if(edges.some(e=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a)))return;
+   edges.push({a,b,strong,bend:(rand()-.5)*(strong?139:46),flow:strong||rand()>.84,rate:rand()*.00011+.00007,offset:rand()});
+ };
+ for(let i=0;i<5;i++){
+   if(i<2)connect(i,4,true);
+   if(i===2)connect(2,0,true);
+   if(i===3)connect(3,1,true);
+ }
+ connect(1,0,true);
+ for(let i=5;i<dots.length;i++) {
+   const d=dots[i];
+   dots.map((s,index)=>({index,dist:Math.hypot(d.x-s.x,d.y-s.y)}))
+    .filter(t=>t.index!==i&&t.index!==4&&t.dist<167)
+    .sort((a,b)=>a.dist-b.dist).slice(0,rand()>.45?3:4).forEach(t=>connect(i,t.index));
+   if(i%7===0||[22,26,28,29,30,31,32,33].includes(i))connect(i,4,i%2===0);
+   if(i%3===0)connect(i,d.tint);
+ }
+ dots.forEach(d=>{d.ox=d.x;d.oy=d.y;d.phase=rand()*6.28});
+ const hues=hubs.map(([key])=>kinds[key][1]);
+ root.innerHTML=`<div class="constellation">
+ <svg viewBox="0 0 760 600" class="net" aria-hidden="true">
+  <g class="orbits" fill="none" stroke="#a6aba7" stroke-width="1">
+    <ellipse cx="378" cy="293" rx="305" ry="225" stroke-dasharray="3 8" transform="rotate(-19 378 293)" opacity=".54"/>
+    <ellipse cx="378" cy="293" rx="344" ry="173" transform="rotate(25 378 293)" opacity=".28"/>
+  </g>
+  <g class="connectors">${edges.map(e=>{
+    const tint=dots[e.a].tint??e.a;
+    return `<path fill="none" stroke="${e.strong?hues[tint]:e.a%4===2?hues[tint]:'#666e7c'}" stroke-width="${e.strong?1.65:1.05}" opacity="${e.strong?.57:.33}" stroke-dasharray="${e.a%5===2&&!e.strong?'5 5':'none'}"/>`;
+  }).join('')}</g>
+  <g class="points">${dots.slice(5).map((d,i)=>`<circle fill="${i%6===4?'#a0a6a6':hues[d.tint]}" r="${d.r}" opacity="${i%4===0?.54:.93}"/>`).join('')}</g>
+  <g class="signals">${edges.map(e=>e.flow?`<circle fill="${hues[dots[e.a].tint??e.a]}" stroke="#fffcf3" stroke-width="1" r="${e.strong?4.9:3.1}"/>`:'').join('')}</g>
+ </svg>
+ ${hubs.map(([k],i)=>`<button class="anchor a${i}" style="--ink:${kinds[k][1]}" aria-label="了解${kinds[k][0]}" aria-pressed="false" data-hub="${i}">${i===4?'<img src="assets/reel.webp" draggable="false" alt="电影胶片卷盘">':`<span class="orb">${icon(kinds[k][2],32)}</span><span class="orb-name">${kinds[k][0]}</span>`}</button>`).join('')}
+ <aside id="hub-card" hidden></aside>
+ </div>
+ <figcaption><span>${icon('hand',16)} 拖动或点击节点 <span class="quiet">·</span> 网络示意</span>${tool('pause','暂停网络动画','motion')}${tool('reset','恢复节点位置')}</figcaption>`;
+ const stage=$('.constellation',root),hs=$$('.anchor',root),links=$$('.connectors path',root),points=$$('.points circle',root),lights=$$('.signals circle',root);
+ const pop=$('#hub-card'),motion=$('[data-tool="motion"]',root);
+ let hover=-1,selected=-1,drag=null,running=!reduced.matches,visible=false,t=0,frame=0,last=0;
+ function focusHub(i){
+   hover=i;
+   links.forEach((l,idx)=>{
+     const e=edges[idx],touches=e.a===hover||e.b===hover;
+     l.style.opacity=hover===-1?'':touches?'1':'.09';
+     l.style.strokeWidth=touches?'2.3':'';
+   });
+   hs.forEach((b,j)=>b.classList.toggle('dim',i>=0&&i!==j));
+ }
+ function pin(i) {
+   selected=selected===i?-1:i;pop.hidden=selected===-1;
+   hs.forEach((b,j)=>b.setAttribute('aria-pressed',j===selected));
+   focusHub(selected);
+   if(!pop.hidden){
+     const k=hubs[i][0];pop.innerHTML=`${tool('close','关闭节点说明')}<strong>${dot(k)}${kinds[k][0]}</strong><p>${kinds[k][3]}</p><a href="#graph">查看建图规则 ${icon('arrow',15)}</a>`;
+     $('.square',pop).onclick=()=>pin(-1);
+   }
+ }
+ function draw(){
+   for(const [i,d] of dots.entries()) {
+     const a=d.main?i===4?0:4:8;
+     d.xx=d.x+a*Math.cos(t*.00073+d.phase);d.yy=d.y+a*Math.sin(t*.00056+d.phase);
+     if(i<5){hs[i].style.left=d.xx/w*100+'%';hs[i].style.top=d.yy/h*100+'%'}
+     else {points[i-5].setAttribute('cx',d.xx);points[i-5].setAttribute('cy',d.yy)}
+   }
+   let p=0;
+   edges.forEach((e,i)=>{
+     const a=dots[e.a],b=dots[e.b],x=(a.xx+b.xx)/2+e.bend,y=(a.yy+b.yy)/2-e.bend;
+     links[i].setAttribute('d',`M${a.xx} ${a.yy}Q${x} ${y} ${b.xx} ${b.yy}`);
+     if(e.flow){
+       const v=(t*e.rate+e.offset)%1,u=1-v,el=lights[p++];
+       el.setAttribute('cx',u*u*a.xx+2*u*v*x+v*v*b.xx);
+       el.setAttribute('cy',u*u*a.yy+2*u*v*y+v*v*b.yy);
+     }
+   });
+ }
+ function tick(now){
+   if(now-last>32){ t+=Math.min(now-last,65);last=now;draw() }
+   if(running&&visible)frame=requestAnimationFrame(tick);
+ }
+ function sync(){
+   cancelAnimationFrame(frame);
+   if(running&&visible)frame=requestAnimationFrame(tick);
+   motion.innerHTML=icon(running?'pause':'play',15);
+   motion.title=running?'暂停网络动画':'播放网络动画';
+   motion.setAttribute('aria-label',motion.title);
+ }
+ motion.onclick=()=>{running=!running;sync()};
+ $('[data-tool=reset]',root).onclick=()=>{dots.forEach(d=>{d.x=d.ox;d.y=d.oy});pin(-1);t=0;draw()};
+ hs.forEach((b,i)=>{
+   b.onpointerenter=()=>{if(!drag)focusHub(i)};
+   b.onpointerleave=()=>{if(!drag)focusHub(selected)};
+   b.onpointerdown=e=>{
+     if(e.button!==0)return;
+     drag={x:e.clientX,y:e.clientY,dx:dots[i].x,dy:dots[i].y,moved:false};
+     b.setPointerCapture(e.pointerId);
+   };
+   b.onpointermove=e=>{
+     if(!drag||!b.hasPointerCapture(e.pointerId))return;
+     const sx=e.clientX-drag.x,sy=e.clientY-drag.y;
+     if(Math.hypot(sx,sy)>4)drag.moved=true;
+     if(!drag.moved)return;
+     const m=i===4?145:61;
+     dots[i].x=clamp(drag.dx+sx/stage.clientWidth*w,m,w-m);
+     dots[i].y=clamp(drag.dy+sy/stage.clientHeight*h,m,h-m-15);
+     draw();
+   };
+   b.onpointerup=()=>{if(!drag?.moved)pin(i);drag=null;focusHub(selected)};
+   b.onpointercancel=()=>{drag=null};
+   b.onclick=e=>{if(e.detail===0)pin(i)};
+ });
+ root.onkeydown=e=>{if(e.key==='Escape')pin(-1)};
+ stage.onclick=e=>{if(!e.target.closest('button,aside'))pin(-1)};
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(root);
+ draw();sync();
+ $('#stats').innerHTML=`<div class="stats">${[
+   ['people',hubs.length,'类','节点类型','graph'],
+   ['network',channels.length,'类','有向关系','graph'],
+   ['layers',2,'层','消息传递','gnn'],
+   ['trend',toy.logits.length,'条','语义路径','paths']
+ ].map(([ic,n,unit,label,jump])=>`<a href="#${jump}" class="stat"><span class="stat-icon">${icon(ic,27)}</span><span><b>${n}<small>${unit}</small></b><span>${label}</span></span></a>`).join('')}</div>`;
+}
+function setupCases(){
+ const root=$('#cases .wrap');
+ const scenarios=[
+   {
+     name:'雨夜药房',type:'虚构情境 · 悬疑片',
+     ordinary:'喜欢结尾那段长镜头，觉得跟着药师找线索很过瘾。',
+     expert:'也给了好评，理由是雨声的变化提前暗示了时间线索。',
+     weibo:'讨论集中在药瓶标签上的日期，有人逐帧整理了时间线。',
+     insight:'两位评论者的评分相近，关注的细节却不同。只看评分，会漏掉哪些信息？'
+   },{
+     name:'球场之外',type:'虚构情境 · 运动片',
+     ordinary:'决赛最后一脚突然切到看台，没看到进球，觉得扫兴。',
+     expert:'喜欢这次剪辑，认为它让观众看到了家人等待终场的紧张感。',
+     weibo:'最后一脚被反复剪成短视频，讨论里既有赞赏也有质疑。',
+     insight:'大家都在讨论同一个镜头，评价却相反。仅凭讨论热度能判断口碑好坏吗？'
+   }
+ ];
+ root.innerHTML=heading('01','TWO SCENARIOS','同一部电影，谁在发声？','切换两张海报，看看普通观众、专业影评人与微博讨论各自带来了什么信息。两个情境和所有评价均为虚构。')+
+ `<div class="case-layout"><div class="posters">${scenarios.map((f,i)=>`<button class="poster poster-${i}" data-film="${i}" aria-pressed="${i===0}"><span class="film-no">FILM 0${i+1}</span><span><b>${f.name}</b><small>${f.type}</small></span></button>`).join('')}</div>
+ <div class="case-reader" aria-live="polite"></div></div>
+ <div class="fine both"><span>点击海报切换情境 · AI 主题插画</span><span>教学示例 · 不含真实用户评论或影片预测</span></div>
+ ${details('三种声音如何进入模型？','普通用户和专家各自对应独立节点，评分与文本可提供互补信息。微博讨论按影片汇总成一个节点，保留整体话题，无法还原谁看到了哪条消息。接下来的实验使用独立的教学图，切换情境不会改变它的参数。')}`;
+ const posters=$$('.poster',root);
+ function select(index){
+   const f=scenarios[index];
+   posters.forEach((b,i)=>b.setAttribute('aria-pressed',index===i));
+   $('.case-reader',root).innerHTML=`<h3>《${f.name}》</h3>${[['U',f.ordinary],['E',f.expert],['W',f.weibo]].map(([k,s])=>`<div class="voice"><b>${dot(k)}${kinds[k][0]}</b><span>${s}</span></div>`).join('')}
+   <p>${f.insight}</p><a class="go" href="#graph">这些信息如何连成图 ${icon('arrow')}</a>`;
+ }
+ posters.forEach((b,i)=>b.onclick=()=>select(i));
+ select(0);
+}
+
+const graphFields=['U','E','W','C','M'];
+function shape(k,c){
+ const attr=`fill="${c}" stroke="#fff" stroke-opacity=".65" stroke-width="1.5"`;
+ return k==='U'?`<circle r="15.5" ${attr}/>`:
+ k==='E'?`<rect x="-15" y="-15" width="30" height="30" rx="5" transform="rotate(45)" ${attr}/>`:
+ k==='C'?`<path d="M0 -21 L21 16 H-21Z" ${attr}/>`:
+ k==='M'?`<path d="M-24 0 -12 -21H12L24 0 12 21H-12Z" ${attr}/>`:
+ `<rect x="-18" y="-18" width="36" height="36" rx="5" ${attr}/>`;
+}
+function bezier(a,b,r){
+ const dx=b.x-a.x,dy=b.y-a.y,d=Math.max(1,Math.hypot(dx,dy));
+ let bend=({1:-32,2:38,3:30,4:-4,5:45,6:-28,7:-28})[r]??16;
+ if(r===2||r===1)bend=(a.y-b.y)*.26;
+ const x=(a.x+b.x)/2-dy*bend/d,y=(a.y+b.y)/2+dx*bend/d;
+ const end=Math.atan2(b.y-y,b.x-x);
+ const len=({U:19,E:22,C:23,W:22,M:26})[b.k];
+ return `M${a.x} ${a.y} Q${x} ${y} ${b.x-len*Math.cos(end)} ${b.y-len*Math.sin(end)}`;
+}
+function networkHTML(id,nodes,edges,{labels=true,target='',selected='',lit=null,hot=null,flow=false,interact=true,readEdges=false,large=false}={}){
+ const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
+ const marker=r=>id+'arrow'+pId(r);
+ return `<defs>${pathColors.slice(1).map((_,idx)=>`<marker id="${marker(idx+1)}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 7 7"><path d="M0 0L7 3.5 0 7 1.5 3.5Z" fill="${color(idx+1)}"/></marker>`).join('')}</defs>
+ <g class="world">
+ ${edges.map(e=>{
+  const active=hot?.has(e.id), dim=hot&&!active, d=bezier(by[e.a],by[e.b],e.r);
+  const name=`${e.a} → ${e.b} · ${rels[e.r][0]}`;
+  return `<g data-edge="${e.id}" class="edge ${active?'hot':''} ${dim?'dim':''} ${active&&flow?'flow':''}" ${readEdges?`role="button" tabindex="0" aria-label="${name}"`:''}>
+   <path class="route" d="${d}" stroke="${color(e.r)}" fill="none" marker-end="url(#${marker(e.r)})"/>
+   ${active&&flow?`<path class="travel" stroke="${color(e.r)}" fill="none" d="${d}"/>`:''}
+   ${readEdges?`<path d="${d}" fill="none" stroke="transparent" stroke-width="13"><title>${name}</title></path>`:''}
+  </g>`;
+ }).join('')}
+ ${nodes.map(n=>{
+  const active=n.id===target||n.id===selected,dim=lit&&!lit.has(n.id);
+  return `<g transform="translate(${n.x} ${n.y})" data-node="${n.id}" class="gnode ${dim?'dim':''} ${active?'chosen':''}" ${interact?`role="button" tabindex="0" aria-label="${n.id} ${kinds[n.k][0]}"`:''}>
+   <circle r="25" fill="transparent" stroke="currentColor" stroke-width="2" class="ring"/>
+   <g ${large?'transform="scale(1.12)"':''}>${shape(n.k,kinds[n.k][1])}</g>
+   ${labels?`<text text-anchor="middle" y="${n.k==='C'?8:5}" font-size="${large?16:14}">${n.id}</text>`:''}
+  </g>`;
+ }).join('')}</g>`;
+}
+function graphKey(){
+ return graphFields.map(k=>`<span>${dot(k)}${kinds[k][0]}</span>`).join('');
+}
+function edgeInfo(r){
+ const [label,a,b,desc,src,eq]=rels[r];
+ return `<div class="both">${tag('p'+r+' · '+src,'demo')}</div><h4>${label}</h4><p class="route-label">${dot(a)}${kinds[a][0]} → ${dot(b)}${kinds[b][0]}</p><p>${desc}</p>`;
+}
+function setupGraph(){
+ const host=$('#graph .wrap');
+ const steps=['创建节点','加入评价','还原回复','观点规则','微博辐射'];
+ const explain=[
+ '同一部影片的两类评论者、两种聚合信息和电影本身，构成五类节点。',
+ '用户发布评分或评论，评价边从评论者指向电影。',
+ '按回复者和被回复者的身份，分别建立四类有向回复边。',
+ '引入专家影响、反向影响、集体压力与普通用户互动，只有部分边需要比较观点。',
+ '按暴露率选取普通用户，由微博节点连向他们。'
+ ];
+ host.innerHTML=heading('02','HETEROGENEOUS GRAPH','把一部电影，连成一张图','每个点是一类信息的载体，箭头指出消息流向。沿着建图步骤，分辨哪些关系能从平台看到，哪些来自模型假设。')+
+ `<div class="panel explorer">
+ <div class="graph-bar both">${segment(steps.map((n,i)=>pad(i+1)+' '+n),'build',4)}<div id="construction-player"></div></div>
+ <div class="graph-layout">
+ <div class="map-zone"><div class="both filters"><div class="node-filters">${graphFields.map(k=>`<button data-kind="${k}" aria-pressed="true">${dot(k)}${kinds[k][0]}</button>`).join('')}</div>
+ <select id="relation" aria-label="按关系筛选"><option value="0">全部关系</option>${channels.map(r=>`<option value="${r}">p${r} · ${rels[r][0]}</option>`).join('')}</select></div>
+ <div class="map-stage"><svg viewBox="0 0 748 460" id="map" aria-label="教学异构图，点选节点或箭头查看详细信息"></svg><div id="map-tip" hidden></div></div>
+ <div class="map-tools both"><span id="map-count"></span><div class="controls">${tool('minus','缩小') }${tool('plus','放大')}${tool('fit','居中并重置位置')}${tool('eye','切换节点标签')}<button class="outline small" id="local" aria-pressed="false">局部网络</button></div></div>
+ </div>
+ <aside id="inspector" class="pane" aria-live="polite"></aside></div>
+ <div class="graph-bottom both"><div class="row">${tag('教学示意','demo')}<span id="build-info"></span></div><button class="go" id="graph-reset">恢复默认 ${icon('reset',16)}</button></div>
+ </div>
+ <p class="fine map-caption">拖动节点或平移画布，按住 Ctrl / ⌘ 滚轮缩放。所有人物与互动均为虚构，图中没有真实账户。点击边查看依据。</p>
+ ${details('查看全部 11 类有向边及数据依据',`<div class="edge-table">${channels.map(r=>`<button data-lookup="${r}"><b style="color:${color(r)}">p${r}</b><span>${rels[r][0]}</span><small>${rels[r][4]}</small></button>`).join('')}</div>将回复按双方身份拆分成四类，连同其他七类关系，共有 11 类有向边。示例中的关注和回复按发起方向作为互动候选，暴露顺序固定以便重复演示。`)}
+ <a href="#lab" class="go after-link">动手调整建边规则 ${icon('down')}</a>`;
+ const svg=$('#map'),select=$('#relation'),tip=$('#map-tip'),ins=$('#inspector'),loc=$('#local');
+ const params={...defaults},hidden=new Set();
+ let graph=teachingGraph(toy,params),selected='U1',chosenEdge=null,local=false,labels=true;
+ let scale=1,x=0,y=0,step=4,drag=null,shown=[],links=[];
+ const resetView=()=>{x=y=0;scale=1;transform()};
+ const transform=()=>{const g=$('.world',svg);if(g)g.setAttribute('transform',`translate(${x} ${y}) scale(${scale})`)};
+ function filter(){
+   const r=+select.value;
+   let nodes=graph.nodes.filter(n=>!hidden.has(n.k));
+   let edges=graph.edges.filter(e=>e.step<=step&&(!r||e.r===r)&&!hidden.has(e.a[0])&&!hidden.has(e.b[0]));
+   if(local)edges=edges.filter(e=>e.a===selected||e.b===selected);
+   if(local||r) {
+     const ends=new Set(edges.flatMap(e=>[e.a,e.b]));
+     nodes=nodes.filter(n=>ends.has(n.id)||(local&&n.id===selected));
+   }
+   shown=nodes;links=edges;
+ }
+ function inspect(){
+   const e=links.find(e=>e.id===chosenEdge),r=+select.value;
+   const n=shown.find(n=>n.id===selected);
+   if(e||r&&!n){
+     const type=e?.r||r;
+     ins.innerHTML=edgeInfo(type)+(e?`<div class="attr">${e.a} → ${e.b}${e.sim!=null?' · Sim = '+fixed(e.sim,3):''}</div><button class="go" id="to-node">查看目标节点 ${icon('arrow')}</button>`:'<p class="fine">此条件下没有可见连线。</p>');
+     if(e)$('#to-node').onclick=()=>pick(e.b);return;
+   }
+   if(!n){
+     ins.innerHTML=`${tag('建图步骤 '+(step+1))}<h4>${steps[step]}</h4><p>${explain[step]}</p><p>选择任意节点或连线查看详情。</p>`;
+     return;
+   }
+   const incoming=links.filter(e=>e.b===n.id),out=links.filter(e=>e.a===n.id);
+   const a=kinds[n.k];
+   ins.innerHTML=`<div class="both">${tag('节点 · '+n.id)}<span class="fine">入边 ${incoming.length}　出边 ${out.length}</span></div>
+   <h4>${dot(n.k)}${a[0]}</h4><p>${a[3]}</p>
+   <div class="attr"><span>节点特征</span><p>${a[4]}</p>
+   <b>[ ${n.h.map(x=>fixed(x)).join(', ')} · ${fixed(n.s/10)}, ${fixed(n.sd/10)} ]</b></div>
+   <p class="fine">关联边 · 点击查看</p><div class="edge-items">${[...incoming,...out].map(e=>`<button data-id="${e.id}"><b style="color:${color(e.r)}">p${e.r}</b> ${e.a} → ${e.b}</button>`).join('')||'当前无关联边'}</div>`;
+   $$('[data-id]',ins).forEach(b=>b.onclick=()=>pickEdge(b.dataset.id));
+ }
+ function paint(animate=false){
+   filter();tip.hidden=true;
+   if(!shown.some(n=>n.id===selected))selected=shown[0]?.id||'';
+   if(!links.some(e=>e.id===chosenEdge))chosenEdge=null;
+   svg.classList.remove("hovering");
+   const hot=animate&&step!==4?new Set(links.filter(e=>e.step===step).map(e=>e.id)):chosenEdge?new Set([chosenEdge]):null;
+   svg.innerHTML=networkHTML('g',shown,links,{selected:chosenEdge?'':selected,labels,readEdges:true,hot,flow:animate});
+   transform();inspect();
+   $('#map-count').textContent=shown.length+' 个节点 · '+links.length+' 条边';
+   $('#build-info').textContent=explain[step]+(step===4?' ρ = '+fixed(params.rho)+' · ω = '+fixed(params.omega)+' · HK / ASYM / CP = '+[params.hk,params.asym,params.cp].map(t=>fixed(t)).join(' / '):'');
+   loc.textContent=local?'完整网络':'局部网络';loc.setAttribute('aria-pressed',local);
+   $('[data-tool=eye]',host).setAttribute('aria-pressed',labels);
+   $$('.node-filters button').forEach(b=>b.setAttribute('aria-pressed',!hidden.has(b.dataset.kind)));
+   if(!shown.length){tip.textContent='没有匹配项，试试恢复默认';tip.hidden=false}
+ }
+ function pick(id){selected=id;chosenEdge=null;paint()}
+ function pickEdge(id){chosenEdge=id;paint()}
+ function resetFilters(){select.value='0';local=false;hidden.clear();chosenEdge=null}
+ const player=transport('construction',5,2350,(n,playing)=>{
+   if(n!==step||playing)resetFilters();
+   step=n;selectGroup(host,'build',n);paint(playing);
+ });
+ player.at(4);
+ bindGroup(host,'build',i=>{resetFilters();player.at(i)});
+ $$('.node-filters button').forEach(b=>b.onclick=()=>{
+   player.pause();const k=b.dataset.kind;
+   if(hidden.has(k))hidden.delete(k);else hidden.add(k);
+   local=false;chosenEdge=null;paint();
+ });
+ function chooseRelation(value){
+   player.pause();local=false;chosenEdge=null;hidden.clear();
+   step=4;selectGroup(host,'build',4);select.value=value;
+   selected='';player.at(4);
+   if(links.length&&+value)pickEdge(links[0].id);
+ }
+ select.onchange=()=>chooseRelation(select.value);
+ $$('[data-lookup]').forEach(b=>b.onclick=()=>{chooseRelation(b.dataset.lookup);$('.explorer').scrollIntoView({block:'center'})});
+ loc.onclick=()=>{player.pause();if(chosenEdge)selected=links.find(e=>e.id===chosenEdge)?.b||selected;chosenEdge=null;local=!local;paint()};
+ const changeScale=(v,cx=374,cy=230)=>{
+   const factor=clamp(v,.65,3.6)/scale;
+   x=cx-(cx-x)*factor;y=cy-(cy-y)*factor;scale*=factor;transform()
+ };
+ $('.map-tools').onclick=e=>{
+   const k=e.target.closest('button')?.dataset.tool;
+   if(k==='plus')changeScale(scale*1.25);
+   if(k==='minus')changeScale(scale/1.25);
+   if(k==='eye'){labels=!labels;paint()}
+   if(k==='fit'){graph=teachingGraph(toy,params);resetView();paint()}
+ };
+ function resetAll(p=defaults){
+   Object.assign(params,p);resetFilters();selected='U1';labels=true;
+   graph=teachingGraph(toy,params);resetView();player.at(4);
+ }
+ $('#graph-reset').onclick=()=>resetAll();
+ function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
+ svg.addEventListener('wheel',e=>{
+   if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const p=point(e);changeScale(scale*Math.exp(-.002*e.deltaY),p.x,p.y)
+ },{passive:false});
+ function highlight(el){
+   if(!el){svg.classList.remove('hovering');tip.hidden=!!shown.length;return}
+   const id=el.dataset.node,eid=el.dataset.edge;
+   const matches=links.filter(e=>id?(e.a===id||e.b===id):e.id===eid);
+   const nodes=new Set(matches.flatMap(e=>[e.a,e.b]));nodes.add(id);
+   svg.classList.add('hovering');
+   $$('.gnode',svg).forEach(g=>g.classList.toggle('near',nodes.has(g.dataset.node)));
+   $$('.edge',svg).forEach(g=>g.classList.toggle('near',matches.some(e=>e.id===g.dataset.edge)));
+   tip.textContent=id?`${id} · ${kinds[id[0]][0]} · ${matches.length} 条关联边`:`${matches[0].a} → ${matches[0].b} · ${rels[matches[0].r][0]}`;
+   tip.hidden=false;
+ }
+ svg.onpointerover=e=>{if(!drag)highlight(e.target.closest('[data-node],[data-edge]'))};
+ svg.onpointerleave=()=>highlight(null);
+ svg.onpointerdown=e=>{
+   if(e.button!==0)return;player.pause();highlight(null);
+   const item=e.target.closest('[data-node],[data-edge]'),node=graph.by[item?.dataset.node];
+   drag={pos:point(e),x,y,node,item,a:node?.x,b:node?.y,moved:false};
+   svg.setPointerCapture(e.pointerId);
+ };
+ svg.onpointermove=e=>{
+   if(!drag||!svg.hasPointerCapture(e.pointerId))return;
+   const p=point(e),dx=p.x-drag.pos.x,dy=p.y-drag.pos.y;
+   if(Math.hypot(dx,dy)<4&&!drag.moved)return;
+   drag.moved=true;
+   if(drag.node){
+     drag.node.x=clamp(drag.a+dx/scale,27,721);drag.node.y=clamp(drag.b+dy/scale,26,434);
+     svg.innerHTML=networkHTML('g',shown,links,{selected,labels,readEdges:true});
+   }else{x=clamp(drag.x+dx,80-720*scale,668);y=clamp(drag.y+dy,60-420*scale,400)}
+   transform();
+ };
+ function activate(item){
+   if(item?.dataset.node)pick(item.dataset.node);
+   else if(item?.dataset.edge)pickEdge(item.dataset.edge);
+ }
+ svg.onpointerup=e=>{if(!drag)return;if(!drag.moved)activate(drag.item);else paint();drag=null};
+ svg.onclick=e=>{if(e.detail===0)activate(e.target.closest("[data-node],[data-edge]"))};
+ svg.onpointercancel=()=>{drag=null;paint()};
+ svg.onkeydown=e=>{
+   if(['Enter',' '].includes(e.key)){
+     e.preventDefault();const kind=e.target.dataset.node?'node':'edge',v=e.target.dataset[kind];
+     activate(e.target);$('[data-'+kind+'="'+v+'"]',svg)?.focus({preventScroll:true})
+   }
+ };
+ return resetAll;
+}
+
+function setupLab(apply){
+ const host=$('#lab .wrap'), edges=[7,5,6],keys=['hk','asym','cp'];
+ let mode=0;
+ const initial={...defaults, ...toy.lab};
+ const state={...initial};
+ const sliderRow=(key,label,min=0,max=1,step=.01)=>slider('lab-'+key,label,min,max,step,state[key]);
+ host.innerHTML=heading('03','OPINION DYNAMICS','两个人意见相近，就会连边吗？','试着改变两端的评分和文本相似度，再拿掉互动记录。图上的箭头只表示模型允许传递消息，双方的评分不会自动改变。')+
+ `<div class="lab-wrap panel">
+ <div class="both lab-top">${segment(['有界信任','反向影响','集体压力'],'lab-mode')}<button class="go" id="lab-reset">${icon('reset',17)} 恢复默认</button></div>
+ <div class="lab-layout"><div class="pane lab-input">
+   <div class="both"><b>示意输入</b>${tag('独立算例','demo')}</div>
+   ${sliderRow('sourceRating','用户 A 评分',0,10,.1)}
+   ${sliderRow('targetRating','用户 B 评分',0,10,.1)}
+   ${sliderRow('cos','文本余弦相似度',-1)}
+   <label class="interaction"><input id="has-link" type="checkbox" checked>双方已有关注或回复记录</label>
+   <output class="lab-brief" aria-live="polite"></output><div class="divider"></div><b>建图参数</b>
+   ${sliderRow('omega','文本权重 ω')}
+   ${keys.map((k,i)=>sliderRow(k,['信任阈值 θHK','反向阈值 θASYM','压力阈值 θCP'][i])).join('')}
+ </div>
+ <div class="pane verdict">
+  <div class="both">${tag('数学规则演示','demo')}<span class="fine mono" id="rule-no"></span></div>
+  <div class="pair"></div>
+  <div class="meter"><div class="both"><b>综合观点相似度</b><strong id="sim"></strong></div>
+   <div class="track"><i></i><b></b></div><div class="both fine"><span>0</span><span id="gate"></span><span>1</span></div>
+  </div>
+  <div id="because" aria-live="polite"></div>
+  <div id="arithmetic"></div>
+ </div></div>
+ <div class="lab-end">
+  <div>${sliderRow('rho','微博暴露率 ρ',0,1,.1)}<div id="exposure"></div></div>
+  <p class="fine">单例评分与互动开关只用于上方算例。将各阈值、ω 和 ρ 应用于 10 位普通用户的固定教学图，观察拓扑变化。</p>
+  <button class="small primary" id="apply">应用到异构图 ${icon('up',16)}</button>
+ </div></div>
+ ${details('为什么要同时比较评分和文本？',`同打 8 分的观众可能喜欢电影的不同方面。把余弦相似度映射到 0 到 1，再与评分接近度按权重相加。<div class="math">S<sub>text</sub> = (1 + cos(hᵤ, hᵥ)) / 2<br>S<sub>rating</sub> = 1 − min(|sᵤ − sᵥ| / 10, 1)<br>Sim = ω S<sub>text</sub> + (1 − ω) S<sub>rating</sub></div>p7 和 p5 同时要求 I(u,v) = 1 和 Sim ≥ θ。p6 比较普通用户群体和专家，使用群体文本向量均值及平均评分，不要求有个体互动。p4 依据关注关系建立，不受相似度控制。阈值用于一次性构图，DeGroot 与 HK 的迭代更新仅是理论背景。`)}`;
+ const inputs=$$('input[type=range]',host);
+ function render(){
+   const r=edges[mode],[,a,b]=rels[r],threshold=state[keys[mode]],interacts=mode===2||state.interaction;
+   const {sim,text,rating}=opinion(state.cos,state.sourceRating,state.targetRating,state.omega);
+   const ok=accepts(sim,threshold,interacts);
+   const left=mode===2?'普通用户群体':'普通用户 A',right=mode===0?'普通用户 B':'专家用户';
+   $('#rule-no').textContent='p'+r+'  /  '+rels[r][0];
+   $('.pair').innerHTML=`<div style="--ink:${kinds[a][1]}">${icon(kinds[a][2],28)}<b>${left}</b></div>
+    <span class="bridge ${ok?'pass':''}">${ok?'建立有向边':'不建边'}<i></i></span>
+    <div style="--ink:${kinds[b][1]}">${icon(kinds[b][2],28)}<b>${right}</b></div>`;
+   $('#sim').textContent=fixed(sim,4);
+   const brief=$('.lab-brief');
+   brief.textContent='相似度 '+fixed(sim,3)+' · '+(ok?'建边':interacts?'低于门槛，不建边':'缺少互动，不建边');
+   brief.classList.toggle('accepted',ok);
+   $('.track i').style.width=100*sim+'%';
+   $('.track i').style.background=ok?'var(--teal)':'#dc7347';
+   $('.track b').style.left=100*threshold+'%';
+   $('#gate').textContent='门槛 '+fixed(threshold);
+   const why=!interacts?'缺少互动记录。就算观点完全相同，这条边也不会建立。':
+   (mode===2?'群体压力只依据相似度。':'已有互动。')+(ok?'相似度达到门槛，允许消息从'+left+'传给'+right+'。':'相似度低于门槛，当前关系无法通过筛选。');
+   $('#because').innerHTML=`<b>${why}</b>`;
+   $('#arithmetic').innerHTML=`<span>文本接近度 <b>${fixed(text,3)}</b></span><span>评分接近度 <b>${fixed(rating,3)}</b></span>
+   <div>Sim = ${fixed(state.omega)} × ${fixed(text,3)} + ${fixed(1-state.omega)} × ${fixed(rating,3)}</div>`;
+   const g=teachingGraph(toy,state),n=g.edges.filter(e=>e.r===3).length;
+   $('#exposure').innerHTML=`<span class="exposed">${Array.from({length:10},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><span class="fine">${n} / 10 人 · 全图 ${g.edges.length} 条边</span>`;
+ }
+ function refresh(){
+   inputs.forEach(input=>{
+     const k=input.id.slice(4);input.value=state[k];fillSlider(input);
+     if(keys.includes(k))input.parentNode.hidden=k!==keys[mode];
+   });
+   $('#has-link').checked=state.interaction;
+   $('.interaction').hidden=mode===2;
+   const label=(k,s)=>{const f=$('#lab-'+k);f.previousElementSibling.firstChild.nodeValue=s;f.setAttribute('aria-label',s)};
+   label('sourceRating',mode===2?'普通用户平均分':'用户 A 评分');
+   label('targetRating',mode===0?'用户 B 评分':'专家评分');
+   render();
+ }
+ bindGroup(host,'lab-mode',n=>{mode=n;refresh()});
+ inputs.forEach(input=>input.oninput=()=>{state[input.id.slice(4)]=+input.value;fillSlider(input);render()});
+ $('#has-link').onchange=e=>{state.interaction=e.target.checked;render()};
+ $('#lab-reset').onclick=()=>{Object.assign(state,initial);refresh();apply(defaults)};
+ $('#apply').onclick=()=>{
+   apply(Object.fromEntries(Object.keys(defaults).map(k=>[k,state[k]])));
+   $('.explorer').scrollIntoView({block:'center'});
+ };
+ refresh();
+}
+
+function setupMessage(){
+ const host=$('#gnn .wrap'),g=graphBase;
+ const states=propagate(g);
+ const labels=['节点输入','类型投影','接收消息','分关系聚合','残差更新','第二层传播','最终表示'];
+ const desc=[
+  '冻结 Jina-V5，把文本变为向量。每个节点再追加两项评分信息，输入统一为 d + 2 维。',
+  '五类节点使用各自的投影参数。经过层归一化、LeakyReLU 与训练时的 Dropout，进入同一个 128 维空间。',
+  '只读取指向目标的入边，按关系把来源节点分组。同一个人可以通过不同关系发送消息。',
+  '每一组先对邻居向量取均值，再分别变换自身和邻居向量并相加。最后对各组消息求和。',
+  '按节点类型做 LayerNorm，经 LeakyReLU 激活，再加回上一层表示，保留原有信息。',
+  '全部节点同步更新后再走一轮。此时邻居已经携带上一轮收到的信息，目标可以接触到相隔两跳的来源。',
+  '两轮更新后，每个节点都得到一个 128 维向量。电影向量单独保留，其他类型的表示参与路径读出。'
+ ];
+ host.innerHTML=heading('04','MESSAGE PASSING','一条消息，如何抵达电影？','电影直接接收用户的评价。经过两层传播，它也能间接接触到微博舆论和其他用户的反馈。点击任意节点，切换到它的视角。')+
+ `<div class="panel gnn-board"><div class="stepnav">${labels.map((s,i)=>`<button data-step="${i}"><span>${pad(i+1)}</span>${s}</button>`).join('')}</div>
+ <div class="gnn-grid"><div class="pane">
+ <div class="both">${tag('教学图 · 默认参数','demo')}<label class="fine">接收节点　<select id="receiver">${g.nodes.map(n=>`<option value="${n.id}">${n.id} · ${kinds[n.k][0]}</option>`).join('')}</select></label></div>
+ <svg class="smallmap" id="reception" viewBox="0 0 748 460" aria-label="选择接收节点"></svg>
+ <div class="legend">${graphKey()}</div></div>
+ <div id="message-state" class="pane"></div></div>
+ <div class="graph-bottom both"><div id="message-player"></div><span class="fine">教学向量 · 蓝为正值，橙为负值 · 6 维演算，未加载训练权重</span></div></div>
+ ${details('展开 GraphSAGE 聚合与更新公式',`<div class="math">hᵥ⁽⁰⁾ = Dropout(LeakyReLU(LayerNorm(W<sub>τ</sub> xᵥ + b<sub>τ</sub>)))<br>mᵥʳ = W<sub>self</sub>ʳ hᵥ + W<sub>neigh</sub>ʳ mean { hᵤ : u →ᵣ v }<br>mᵥ = ∑ᵣ mᵥʳ<br>hᵥ′ = Dropout(hᵥ + LeakyReLU(LayerNorm<sub>τ</sub>(mᵥ)))</div>每一层、每种关系的变换参数独立。无入邻居的关系跳过，完全没有入边的节点沿用上一层表示。教学图在同维时使用残差连接。演算用二维示意文本向量与两项评分信息，按固定矩阵投影到六维，关闭随机丢弃。`)}
+ <a class="go after-link" href="#paths">查看这些向量怎样进入路径 ${icon('down')}</a>`;
+ let id='M';
+ const svg=$('#reception');
+ const row=(s,v)=>`<div class="vector-row"><small>${s}</small>${vector(v)}</div>`;
+ function show(step){
+   svg.classList.toggle("receiving",step>=2);
+   $$('[data-step]',host).forEach((b,i)=>b.setAttribute('aria-pressed',i===step));
+   $('#receiver').value=id;
+   const incoming=g.edges.filter(e=>e.b===id);
+   const predecessors=new Set(incoming.map(e=>e.a));
+   const edges=step===5?[...incoming,...g.edges.filter(e=>predecessors.has(e.b))]:incoming;
+   const lit=new Set([id,...(step>=2?edges.flatMap(e=>[e.a,e.b]):[])]);
+   svg.innerHTML=networkHTML('msg',g.nodes,g.edges,{target:id,hot:step>=2?new Set(edges.map(e=>e.id)):null,lit:step<2?null:lit,flow:[2,3,5].includes(step),large:true});
+   const a=states.first.rows[id],b=states.second.rows[id];
+   const list=a.rel.map(r=>`<span><b>p${r.r}</b> ${r.ids.join(' · ')}</span>`).join('');
+   const group=a.rel.map(r=>row('p'+r.r+' · 邻居均值',r.mean)+row('p'+r.r+' · 关系消息',r.m)).join('');
+   const none='<p class="fine">这里没有有效入边，直接沿用上一层表示。</p>';
+   const output=[
+     row('x · 两维文本 + 两项评分信息',states.inputs[id])+`<p class="fine">${kinds[id[0]][4]}</p>`,
+     row('x · 输入',states.inputs[id])+row('h⁽⁰⁾ · 类型投影',states.h0[id]),
+     row('h⁽⁰⁾ · 自身表示',states.h0[id])+(list?`<div class="in-neighbors">${list}</div>`:none),
+     group?group+row('m · 跨关系求和',a.sum):none+row('h⁽⁰⁾',states.h0[id]),
+     (a.rel.length?row('m · 跨关系求和',a.sum):none)+row('h⁽⁰⁾ · 残差输入',states.h0[id])+row('h⁽¹⁾ · 第一次更新',a.next),
+     row('h⁽¹⁾ · 上一层',a.next)+(a.rel.length?row('m · 第二层消息',b.sum):none)+row('h⁽²⁾ · 第二次更新',b.next),
+     row('h⁽⁰⁾ · 初始',states.h0[id])+row('h⁽¹⁾ · 第一层',a.next)+row('h⁽²⁾ · 最终',b.next)
+   ];
+   $('#message-state').innerHTML=`<div class="eyebrow">STEP ${pad(step+1)} / 07　·　${id}</div><h3>${labels[step]}</h3>
+   <p>${desc[step]}</p><div class="matrix">${output[step]}</div>`;
+ }
+ const player=transport('message',7,3400,show);
+ player.at(0);
+ $$('[data-step]',host).forEach(b=>b.onclick=()=>player.at(+b.dataset.step));
+ function receive(key){id=key;player.at(player.step)}
+ $('#receiver').onchange=e=>receive(e.target.value);
+ svg.onclick=e=>{const el=e.target.closest('[data-node]');if(el)receive(el.dataset.node)};
+ svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();receive(e.target.dataset.node);$('[data-node="'+id+'"]',svg)?.focus()}};
+}
+
+function setupAttention(){
+ const root=$('#paths .wrap');
+ const pool=[
+  ['专家 → 电影','s₁ = mean(Hᴱ)','对全部专家的最终表示取均值。'],
+  ['普通用户 → 电影','s₂ = mean(Hᵁ)','对普通用户的最终表示取均值。它与 P7 共用池化输入，各自学习不同的投影。'],
+  ['微博 → 普通用户','s₃ = hᵂ','直接读取微博宏观节点的表示。接受微博辐射的用户仍可通过其它路径传递信息。'],
+  ['专家 → 普通用户','s₄ = (mean(Hᴱ) + mean(Hᵁ)) / 2','先分别平均专家和普通用户的向量，再对两个均值取平均。'],
+  ['普通用户 → 专家','s₅ = (mean(Hᵁ) + mean(Hᴱ)) / 2','与 P4 的边方向相反。两者的池化输入相同，关系聚合和路径投影保留了区别。'],
+  ['群体聚合 → 专家','s₆ = (hᶜ + mean(Hᴱ)) / 2','教学示例将群体聚合节点的表示与专家节点的均值取平均。'],
+  ['普通用户 → 普通用户','s₇ = mean(Hᵁ)','两端都是普通用户，对相同群体均值再次取平均，得到与 P2 相同的输入。'],
+  ['四类回复 → 合并读出','s₈ = (mean(Hᴱ) + mean(Hᵁ)) / 2','普通→普通、普通→专家、专家→普通、专家→专家分别传递。在这里，两类用户的池化均值合并成一条回复路径。']
+ ];
+ const demo=readoutExample(graphBase);
+ let selected=2,logits=toy.logits.slice(),T=1;
+ root.innerHTML=heading('05','PATH ATTENTION','八条路径，模型更看重哪一条？','把同类节点的信息汇成一个向量，再按路径分别变换。点击路径追踪它的起点和终点，调高温度，观察相同的得分如何分配权重。')+
+ `<div class="attention-layout panel"><div class="pane path-options">
+ <div class="both"><h4>八条语义路径</h4>${tag('Softmax 教学模拟','demo')}</div>
+ <div id="paths-list">${pool.map((_,j)=>`<button data-path="${j+1}" style="--pc:${color(j+1)}"><b>P${j+1}</b><span>${rels[j+1][0]}</span><i><u></u></i><strong></strong></button>`).join('')}</div>
+ <div class="sim-field">${slider('temperature','温度 T',.5,5,.1,1)}${slider('logit','路径得分',-5,8,.1,logits[1])}</div>
+ <div class="both"><span class="fine">示意得分，独立于电影样本</span><button class="go" id="reset-soft">${icon('reset',15)} 恢复</button></div>
+ </div><div class="pane path-preview">
+ <div class="both"><h4 id="path-caption"></h4><div class="row">${tag('默认教学图')}${tool('pause','暂停路径动画','path-motion')}</div></div>
+ <svg id="path-map" class="smallmap" viewBox="0 0 748 460" aria-label="当前路径的节点与有向边"></svg>
+ <div id="path-readout"></div>
+ </div></div>
+ ${details('展开六维池化与融合演算',`<div class="pool-example">
+ <div class="both"><b>逐项核对教学向量</b>${tag('固定教学图 · 六维示意','demo')}</div>
+ <div class="pool-line"><span>选择路径</span><select aria-label="演算路径" id="pool-pick">${pool.map((v,i)=>`<option value="${i+1}">P${i+1} · ${rels[i+1][0]}</option>`).join('')}</select></div>
+ <div id="pool-values"></div>
+ ${slider('pool-temperature','同步调节温度 T',.5,5,.1,1)}
+ <p class="fine">输入沿用上一章教学图的第二层输出。示范投影将每一维与循环移位 p 个位置后的分量按 0.6 和 0.4 线性组合。权重由上方的示意得分计算，未加载模型的 W、b 或 q。试试 P2 和 P7，它们的第一行一致，投影结果却不同。</p>
+ </div>图中高亮对应关系，读出按端点类型池化，无需逐条枚举多跳路线。每条路径有自己的 W 和 b，再用共享向量 q 打分。<div class="math">zₚ = Wₚ sₚ + bₚ<br>eₚ = qᵀ tanh(zₚ)<br>αₚ = exp(eₚ / T) / ∑ₖ exp(eₖ / T)<br>g = ∑ₚ αₚ zₚ</div>标准公式取 T = 1。上方用八个独立示意得分重算 Softmax，分值不来自训练模型。升高温度只改变模拟分布。低读出权重的关系依然可能通过消息传递参与最终判断。`)}
+ <div class="pattern"><h3>权重高，能说明现实影响更大吗？</h3>
+ <p>试着提高 P2 的示意得分。其他路径的权重会随之下降，图上的连接却没有改变。注意力描述模型如何组合路径表示，单看权重无法判断现实中谁改变了谁的观点。</p></div>`;
+ const TInput=$('#temperature'),logit=$('#logit');
+ function simulate(){
+   T=+TInput.value;logits[selected-1]=+logit.value;
+   const a=softmax(logits,T);
+   $$('#paths-list button').forEach((b,i)=>{
+     const pct=a[i]*100;
+     $('u',b).style.width=pct+'%';
+     $('strong',b).textContent=pct<.01?'<0.01%':fixed(pct,2)+'%';
+     b.title='示意得分 '+fixed(logits[i])+' · 权重 '+fixed(pct,3)+'%';
+   });
+   fillSlider(TInput);fillSlider(logit);
+   const pick=selected-1,{parts,g}=demo.combine(a);
+   const poolRow=(label,v)=>`<div class="pool-line"><span>${label}</span>${vector(v)}</div>`;
+   $('#pool-values').innerHTML=[
+     poolRow('P'+selected+' 端点池化 s',demo.s[pick]),
+     poolRow('路径投影 z',demo.z[pick]),
+     poolRow('α × z · '+fixed(a[pick]*100,2)+'%',parts[pick]),
+     poolRow('八条路径之和 g',g)
+   ].join('');
+   $('#pool-pick').value=selected;
+   $('#pool-temperature').value=T;fillSlider($('#pool-temperature'));
+ }
+ function highlight(p) {
+   selected=p;
+   const [title,formula,desc]=pool[p-1];
+   $$('[data-path]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.path===p));
+   $('#path-caption').innerHTML=`<em style="color:${color(p)}">P${p}</em>　${title}`;
+   const hot=graphBase.edges.filter(e=>pId(e.r)===p);
+   $('#path-map').innerHTML=networkHTML('path',graphBase.nodes,graphBase.edges,{
+     hot:new Set(hot.map(e=>e.id)),lit:new Set(hot.flatMap(e=>[e.a,e.b])),flow:true,interact:false,large:true
+   });
+   $('#path-readout').innerHTML=`<div class="pool-formula" style="color:${color(p)}">${formula}</div><p>${desc}</p><div class="fine">对应 ${p===8?'p81 / p82 / p83 / p84':'p'+p} · ${rels[p][3]}</div>`;
+   logit.previousElementSibling.firstChild.nodeValue='P'+p+' 示意得分';
+   logit.setAttribute('aria-label','P'+p+' 示意得分');logit.value=logits[p-1];
+   simulate();
+ }
+ $$('[data-path]').forEach(b=>b.onclick=()=>highlight(+b.dataset.path));
+ $('#pool-pick').onchange=e=>highlight(+e.target.value);
+ $('#pool-temperature').oninput=e=>{TInput.value=e.target.value;simulate()};
+ TInput.oninput=simulate;logit.oninput=simulate;
+ $('#reset-soft').onclick=()=>{TInput.value=1;logits=toy.logits.slice();highlight(2)};
+ const motion=$('[data-tool=path-motion]');
+ function motionState(paused){
+   $('#path-map').classList.toggle('frozen',paused);
+   motion.setAttribute('aria-pressed',paused);motion.innerHTML=icon(paused?'play':'pause',15);
+   motion.title=paused?'播放路径动画':'暂停路径动画';motion.setAttribute('aria-label',motion.title);
+ }
+ motion.onclick=()=>motionState(!$('#path-map').classList.contains('frozen'));
+ motionState(reduced.matches);
+ highlight(2);
+}
+const flowSteps=[
+ ['构图','5 类节点','评分、文本、互动记录','为每部电影构建一张独立的图。普通用户和专家提供评价，微博信息按影片聚合。','graph'],
+ ['投影','d + 2 → 128','类型专属的节点表示','将文本和两项评分特征映射到统一隐空间，各类节点的投影矩阵独立学习。','gnn'],
+ ['传递','11 类 × 2 层','更新后的节点向量','用每类关系专属的 GraphSAGE 分别聚合入邻居。更新两次，保留电影节点的 128 维表示。','gnn'],
+ ['读出','8 → 1','128 维路径融合向量','按语义路径池化、分别投影，再用 Softmax 权重对 8 个 128 维向量加权求和。','paths'],
+ ['拼接','128 + 128','256 维联合向量','将电影节点表示与路径融合向量按特征维拼接，交给回归网络。','paths'],
+ ['回归','256 → 128 → 64 → 1','一个连续的预测分数','三层前馈网络逐步压缩维度，输出标量。训练用 Smooth L1 损失衡量预测与目标的偏差。','results']
+];
+function setupPipeline(){
+ const root=$('#pipeline .wrap');
+ root.innerHTML=heading('06','HGPA-OD ARCHITECTURE','从评论到评分，模型做了什么？','两路信息在最后汇合。一路来自电影节点收到的消息，另一路来自八条路径的加权表示。')+
+ `<div class="pipeline-steps">${flowSteps.map(([n,size],i)=>`<button data-stage="${i}"><span>${pad(i+1)}</span><b>${n}</b><small>${size}</small></button>`).join('')}</div>
+ <div class="both stage-info"><div id="description"></div><div id="stage-player"></div></div>
+ <p class="fine">这里展示模型的计算顺序。教学图使用简化向量，不加载训练权重，也不执行真实影片评分预测。</p>
+ ${details('回归层如何计算损失？',`<div class="math">c = [h<sub>movie</sub>⁽²⁾ ; g]　　ŷ = MLP(c)<br>r = ŷ − y　　ℓ = ½ r² (|r| &lt; 1)，否则为 |r| − ½</div>预测分数与目标评分之差记作 r。偏差较小时，损失随偏差的平方变化。偏差较大时，损失线性增长，单个极端误差对训练的作用因而受到限制。`)}`;
+ const player=transport('stage',6,3200,i=>{
+   const [title,,output,body,section]=flowSteps[i];
+   $$('[data-stage]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+   $('#description').innerHTML=`<h4>${title} · ${output}</h4><p>${body}</p><a href="#${section}" class="go">查看相关章节 ${icon('arrow',15)}</a>`;
+ });
+ player.at(0);$$('[data-stage]').forEach(b=>b.onclick=()=>player.at(+b.dataset.stage));
+}
+
+function setupResults(){
+ const host=$('#results .wrap');
+ const names=['A','B','C','D'];
+ host.innerHTML=heading('07','EVALUATION','平均误差相同，预测表现就一样吗？',
+   '用四部虚构影片做个实验。把 4 分绝对误差分给它们，看看误差集中在一部影片上时，两个指标会怎样变化。')+
+ `<div class="panel" id="result-panel">
+   <div class="both eval-head">
+     ${segment(['均匀分配','集中到 D'],'experiment')}
+     ${tag('虚构数据 · 教学演算','demo')}
+   </div>
+   <div class="eval-grid">
+     <div class="eval-input">
+       <div class="both"><b>逐片绝对误差</b><span class="fine">刻度 0 至 4 分</span></div>
+       ${names.map(name=>`<div class="eval-row" data-film-label="${name}">
+         <span>影片 ${name}</span><span class="eval-track" aria-hidden="true"><i></i></span>
+         <b class="mono"></b>
+       </div>`).join('')}
+       ${slider('error-d','影片 D 的绝对误差（分）',1,4,.3,1)}
+       <p class="fine">其余误差由 A、B、C 三部影片平分。</p>
+     </div>
+     <div class="eval-readout" aria-live="polite" aria-atomic="true">
+       <div class="eval-metrics">
+         <div>平均绝对误差<br><span class="mono">MAE</span><strong id="eval-mae"></strong></div>
+         <div>均方根误差<br><span class="mono">RMSE</span><strong id="eval-rmse"></strong></div>
+       </div>
+       <p id="eval-note"></p>
+     </div>
+   </div>
+ </div>
+ ${details('两个指标是怎么算的？',
+   '每部影片的绝对误差等于预测评分与参考评分之差的绝对值。MAE 直接对这些误差取平均。RMSE 先平方，再取平均，最后开平方。'+
+   '<div class="math" id="eval-math"></div>'+
+   '两个指标的单位都是评分的分值。比较同一批影片时，如果尤其在意个别影片的大偏差，可以重点查看 RMSE，并结合逐片误差判断。')}`;
+
+ const input=$('#error-d',host),rows=$$('.eval-row',host);
+ function render(){
+   fillSlider(input);
+   const d=input.valueAsNumber;
+   // 四部影片的总绝对误差固定为 4，便于单独观察分布的影响。
+   const errors=[...Array(3).fill((4-d)/3),d];
+   const mae=avg(errors),rmse=Math.sqrt(avg(errors.map(e=>e*e)));
+   rows.forEach((row,i)=>{
+     $('i',row).style.width=100*errors[i]/4+'%';
+     $('b',row).textContent=fixed(errors[i],1);
+   });
+   selectGroup(host,'experiment',d===1?0:d===4?1:-1);
+   $('#eval-mae',host).textContent=fixed(mae);
+   $('#eval-rmse',host).textContent=fixed(rmse);
+   $('#eval-note',host).textContent=d===1
+     ?'每部影片都差 1 分，两个指标恰好相等。试着向右拖动滑块。'
+     :'总绝对误差仍是 4 分，MAE 保持不变。RMSE 先将误差平方，因此对影片 D 的大偏差更敏感。';
+   const terms=errors.map(e=>fixed(e,1));
+   $('#eval-math',host).innerHTML=`MAE = (${terms.join(' + ')}) / 4 = ${fixed(mae)}<br>
+     RMSE = √[(${terms.map(e=>e+'²').join(' + ')}) / 4] ≈ ${fixed(rmse)}`;
+ }
+ bindGroup(host,'experiment',index=>{input.value=index===0?1:4;render()});
+ input.oninput=render;
+ render();
+}
+
+function setupTour(){
+ const bar=$('#tour'),start=$('#tour-start'),fromNotes=$('#tour-from-notes');
+ start.insertAdjacentHTML('afterbegin',icon('play',14));
+ const stops=[
+  ['.case-layout','两个虚构情境','切换影片，对照观众与专家的评价。','[data-film="0"]'],
+  ['.explorer','从记录到假设','回到第一步，依次加入评分、回复与规则边。','#graph-reset'],
+  ['.lab-wrap','有界信任的两个条件','关闭互动记录，观察相似度不变时箭头的变化。','[data-group=lab-mode] [data-index="0"]'],
+  ['.gnn-board','两层消息传递','比较电影节点的直接入边和第二层的两跳来源。','[data-step="2"]'],
+  ['.attention-layout','八条路径的相对权重','切换 P2 与 P7，再调高温度观察示意分布。','#reset-soft'],
+  ['.pipeline-steps','电影向量与路径向量','两路 128 维表示拼接后，通过三层前馈网络输出评分。','[data-stage="4"]'],
+  ['#result-panel','误差分布与评估','将误差集中到 D，比较 MAE 与 RMSE 的变化。','[data-group=experiment] [data-index="0"]'],
+  ['.future-list','预测与解释的边界','讨论样本规模、跨平台假设与验证方法。','']
+ ];
+ let step=-1,originY=0;
+ bar.innerHTML=`<div class="tour-counter"></div><div class="tour-copy" aria-live="polite"></div><div class="controls">${tool('prev','上一节','back')}<button id="tour-next" class="primary small">下一节</button>${tool('close','退出导览','end')}</div>`;
+ const back=$('[data-tool=back]'),forward=$('#tour-next');
+ function change(n){
+   if(n<0||n>=stops.length)return;
+   document.body.classList.add('touring');bar.hidden=false;
+   step=n;
+   const [target,title,hint,selector]=stops[step];
+   $('.tour-counter',bar).textContent=pad(step+1)+' / '+pad(stops.length);
+   $('.tour-copy',bar).innerHTML=`<b>${title}</b><span>${hint}</span>`;
+   back.disabled=step===0;forward.innerHTML=(step===stops.length-1?'完成':'下一节')+icon('arrow',16);
+   if(n===2)$('#lab-reset').click();
+   if(n===3){$('#receiver').value='M';$('#receiver').dispatchEvent(new Event('change'))}
+   if(selector)$(selector).click();
+
+   if(n===7)$('#future details').open=true;
+   forward.focus({preventScroll:true});
+   requestAnimationFrame(()=>{
+     const el=$(target),r=el.getBoundingClientRect(),gap=bar.offsetHeight;
+     const center=[5,6,7].includes(n)?(n===6?92:80):Math.min(28,Math.max(10,(innerHeight-gap-r.height)/2));
+     window.scrollTo({top:scrollY+r.top-gap-center,behavior:reduced.matches?'instant':'smooth'});
+   });
+ }
+ function finish(backToOrigin){
+   step=-1;document.body.classList.remove('touring');bar.hidden=true;
+   if(backToOrigin)window.scrollTo({top:originY,behavior:reduced.matches?'instant':'smooth'});
+   start.focus({preventScroll:true});
+ }
+ function begin(){
+   if($('#notes').open)$('#notes').close();
+   originY=scrollY;change(0);
+ }
+ start.onclick=fromNotes.onclick=begin;
+ back.onclick=()=>change(step-1);
+ forward.onclick=()=>step===stops.length-1?finish(false):change(step+1);
+ $('[data-tool=end]').onclick=()=>finish(false);
+ document.addEventListener('keydown',e=>{
+   if(step<0||$('#notes').open)return;
+   if(e.key==='Escape'){finish(true);return}
+   if(e.target.closest('input,select,textarea,[contenteditable]'))return;
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+     e.preventDefault();change(step+(e.key==='ArrowRight'?1:-1));
+   }
+ });
+}
+
+function setupEnd(){
+ const topics=[
+ ['怎样判断观点规则是否有帮助？','如果同时改变图结构和模型架构，单凭误差差异很难分离二者的贡献。','固定编码器、聚合器和参数量，比较仅观测边、随机对照边与规则边。'],
+ ['微博暴露能代表真实传播吗？','一个宏观节点平滑了热点波动。随机辐射边无法还原用户的接触历史、转发链或社群。','引入带时间戳的话题与转发网络，在有证据时才连接跨平台主体。'],
+ ['阈值是否具有普遍性？','验证集选出的门槛依赖当前样本，无法直接当成真实人群的信任边界。','按类型和时间做外部验证，并比较固定阈值与可学习的连续权重。'],
+ ['增加评论就能扩大电影样本吗？','电影是独立预测单位。再多评论也无法增加影片数量，静态图也没有呈现口碑随时间的变化。','扩大年份与平台覆盖，按上映时间留出测试集，严格限制可见评分窗口，检查目标泄漏风险。'],
+ ['删掉一类边后，模型需要重新调参吗？','固定其他设置可以观察局部变化，却未必体现每种消融结构的最佳水平。','对各组分配相同调参预算，同时报告固定参数和独立调参的跨折误差与方差。'],
+ ['注意力集中能解释真实影响吗？','Softmax 会放大分数差异，路径间也有重复的池化输入。表征不足和信息冗余都可能造成集中。','补充路径表示相似度、遮蔽实验和跨随机种子的注意力稳定性检验，区分预测依赖与社会因果。']
+ ];
+ $('#future .wrap').innerHTML=heading('08','LIMITS & NEXT STEPS','这张图还解释不了什么？','预测准确性可以用误差衡量。要解释现实中的口碑传播，还需要更细的观测和更严格的对照。')+
+ `<div class="future-list">${topics.map(([q,s,t],i)=>details(`<span class="mono">${pad(i+1)}</span><span>${q}</span>`,s+'<br><b>后续研究</b>　'+t)).join('')}</div>
+ <div class="credit both"><div><h4>HGPA-OD · 跨平台电影口碑预测</h4><p>本科毕业设计 · 已完成 · 未发表</p></div>
+ <button class="outline small" data-notes>${icon('file')} 研究说明</button></div>`;
+ $('footer .wrap').innerHTML=`<a class="brand" href="#home"><img src="assets/icon.svg" width="32" height="32" alt="">HGPA-OD</a><span>电影口碑预测 · 交互式研究展示</span><a href="#home">回到开头 ${icon('up')}</a>`;
+ const modal=$('#notes');
+ modal.innerHTML=`<div class="both"><h3 id="notes-title">研究说明</h3>${tool('close','关闭研究说明')}</div>
+ <h4>跨平台电影口碑预测 · 本科毕业设计</h4>
+ <p>本研究已完成，尚未正式发表。要解决的问题是，如何把不同群体的评论、评分与互动组织起来，用于估计电影评分。</p>
+ <h4>这里可以验证什么？</h4>
+ <p>教学图中的用户、互动和影片情境均为虚构。你可以改变建图条件、跟踪消息或调节路径权重。误差实验使用四个虚构样本，帮助理解评价指标。</p>
+ <h4>如何理解演示结果？</h4>
+ <p>相似度与 Softmax 在浏览器中计算。图中的箭头表示模型允许传递消息，注意力表示模型组合路径时分配的权重。两者都不能证明现实中谁影响了谁。</p>
+ <p>页面没有加载真实评论、论文实验结果或训练权重，也无法预测一部真实电影的评分。</p>
+ <h4>研究路线</h4><div class="row"><button class="small primary" id="tour-from-notes">3 分钟导览</button>${[['cases','电影情境'],['pipeline','模型架构'],['results','评估实验'],['future','研究局限']].map(([id,title])=>`<a class="outline small" href="#${id}">${title} ${icon('arrow',15)}</a>`).join('')}</div>`;
+ $$('[data-notes]').forEach(b=>b.onclick=()=>modal.showModal());
+ modal.onclick=e=>{
+   if(e.target.closest('a,button'))modal.close();
+   if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
+ };
+}
+function navigation(){
+ const links=[['home','研究概览'],['graph','异构图'],['lab','观点动力学'],['gnn','消息传递'],['paths','路径注意力'],['results','评估实验']];
+ const nav=$('#links'),menu=$('#menu');
+ nav.innerHTML=links.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')+[['cases','电影情境'],['pipeline','模型架构'],['future','模型反思']].map(([id,label])=>`<a class="only-small" href="#${id}">${label}</a>`).join('');
+ $('.notes').insertAdjacentHTML('afterbegin',icon('file',17));
+ $('#begin').insertAdjacentHTML('beforeend',icon('arrow',20));
+ $('#overview').insertAdjacentHTML('afterbegin',icon('layers',20));
+ function toggle(v){
+   nav.classList.toggle('open',v);menu.innerHTML=icon(v?'close':'menu');
+   menu.setAttribute('aria-expanded',v);menu.setAttribute('aria-label',v?'关闭章节':'展开章节');
+ }
+ toggle(false);
+ menu.onclick=e=>{e.stopPropagation();toggle(!nav.classList.contains('open'))};
+ document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.target.closest('#menu'))toggle(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+ const sections=$$('main>section'),anchors=$$('#links a');
+ let previous;
+ function update(){
+  const where=sections.filter(s=>s.getBoundingClientRect().top<Math.min(innerHeight*.35,270)).at(-1)?.id||'home';
+  const current=innerWidth>990?({cases:'home',pipeline:'paths',future:'results'}[where]||where):where;
+  if(previous!==current){
+   anchors.forEach(a=>{const yes=a.hash==='#'+current;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+   previous=current;
+  }
+  $('#progress').style.width=clamp(100*scrollY/(document.documentElement.scrollHeight-innerHeight),0,100)+'%';
+ }
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+}
+setupCover();
+setupCases();
+const applyRules=setupGraph();
+setupLab(applyRules);
+setupMessage();
+setupAttention();
+setupPipeline();
+setupResults();
+setupEnd();
+navigation();
+setupTour();
+if(location.hash&&document.getElementById(location.hash.slice(1)))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
+
+})();</script>
+</body></html>
